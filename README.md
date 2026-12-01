@@ -1,5 +1,19 @@
 # Course Modernisation Toolkit
 
+<p align="center">
+  <a href="https://gkacprzak.github.io/course-modernisation-toolkit/"><img src="https://gkacprzak.github.io/course-modernisation-toolkit/guide-button.svg" alt="Open the step-by-step guide" width="420"></a>
+</p>
+
+<p align="center"><strong>New here? Start with the step-by-step guide.</strong><br>
+It walks you through getting ready, setting up your course, building each fortnight and pasting it back into
+Canvas. This README is the full reference.</p>
+
+<p align="center">
+  <a href="https://gkacprzak.github.io/course-modernisation-toolkit/"><img src="https://gkacprzak.github.io/course-modernisation-toolkit/guide-preview.png" alt="The step-by-step guide: click to open it" width="760"></a>
+</p>
+
+---
+
 A reproducible method for **modernising a Canvas course, page by page, to a current-year text** that
 reads as if it were never out of date, while keeping every original word, fact-checking every new
 claim against a real source, and producing **paste-ready HTML** you drop straight back into Canvas.

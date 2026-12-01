@@ -344,6 +344,11 @@ the two real courses' exports.
 - **The README's commands table** lists every refusal.
 - **Tests:** 198 in all (3 new).
 
+### README opens with the step-by-step guide (2026-12-02)
+- The README now starts with a button and a picture that open the step-by-step guide at
+  https://gkacprzak.github.io/course-modernisation-toolkit/, so a first-time reader starts there. Nothing else in
+  the README changed. The images are served by the guide site.
+
 ### Migrating from 1.1
 - **Quotes that span an image are now refused** (they used to delete the image silently). Keep the image
   out of the quote, write it into the fix as `[[eq: ...]]`, or set `drop_images: true`.

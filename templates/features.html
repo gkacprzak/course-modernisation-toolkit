@@ -1,0 +1,79 @@
+<!-- ============================================================================
+  features.html — the exact HTML + colours the engine emits for each added feature.
+  REFERENCE ONLY: the build engine writes these for you from your JSON. This file shows
+  what lands in the page so you can see the markup, tweak colours, or hand-build a snippet.
+  All styling is INLINE because Canvas strips <style> and <script> on save.
+  Open in an editor to read the source, or in a browser to see it render.
+============================================================================ -->
+
+<!-- 1. HERO HEADER -----------------------------------------------------------
+  A background image with a dark gradient (for legible white text) and a solid fallback
+  colour so it still reads if the image is ever dropped. Hero image must be PD/CC (it is a
+  CSS background). Keep id="1" on the <h2> so in-page anchors don't break. -->
+<div style="background-color: #0b1a28; background-image: linear-gradient(rgba(8,18,30,0.42), rgba(8,18,30,0.72)), url('HERO_IMAGE_URL'); background-size: cover; background-position: center; border-radius: 10px; padding: 46px 26px; color: #ffffff; text-align: center;">
+<p style="margin: 0 0 6px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #ffd75e; font-weight: 700;">Module N &middot; Section Name</p>
+<h2 id="1" style="color: #ffffff; margin: 0 0 8px; border: none;">Page Title</h2>
+<p style="margin: 0 auto; max-width: 560px; color: #e8eef4;">One-sentence hook for the page.</p>
+</div>
+<p style="font-size: 11px; color: #8a94a3; text-align: right; margin: 3px 0 0;">What it shows. Credit: NASA/…</p>
+<!-- colours: fallback #0b1a28 · gradient rgba(8,18,30,0.42→0.72) · kicker gold #ffd75e ·
+     title white #ffffff · hook #e8eef4 · credit grey #8a94a3 -->
+
+
+<!-- 2. "WHAT YOU'LL BE ABLE TO DO" BOX  (inserted right after the page's intro/Summary list) -->
+<div style="border-left: 4px solid #e6a817; background: #fbf7ec; padding: 2px 18px 10px; margin: 18px 0; border-radius: 6px;">
+<h3 style="margin-top: 14px;">What you&rsquo;ll be able to do</h3>
+<ul>
+<li>Verb-first, measurable outcome one.</li>
+<li>… 3 to 4 outcomes, aligned to what is actually on the page.</li>
+</ul>
+</div>
+<!-- colours: gold left border #e6a817 · pale-gold background #fbf7ec -->
+
+
+<!-- 3. THREE SELF-CHECK QUESTIONS  (inserted just before the closing <h2>Summary</h2>)
+  Bold the question with <strong>, NEVER inline font-weight — Canvas strips font-weight on <summary>. -->
+<h2>Check your understanding</h2>
+<details style="border: 1px solid #ddd; border-radius: 6px; padding: 8px 14px; margin: 10px 0;">
+<summary style="cursor: pointer;"><strong>1. Question text?</strong></summary>
+<p>Answer text.</p>
+</details>
+<details style="border: 1px solid #ddd; border-radius: 6px; padding: 8px 14px; margin: 10px 0;">
+<summary style="cursor: pointer;"><strong>2. …</strong></summary>
+<p>…</p>
+</details>
+<details style="border: 1px solid #ddd; border-radius: 6px; padding: 8px 14px; margin: 10px 0;">
+<summary style="cursor: pointer;"><strong>3. …</strong></summary>
+<p>…</p>
+</details>
+<hr />
+
+
+<!-- 4. FIGURE  (new or swapped image; real alt text; uniform max-height so squares don't dominate.
+  Centring and rounded corners are inline so they survive the Canvas paste. Applied to every image,
+  retained ones included, so the page is visually consistent.) -->
+<figure style="text-align: center;"><img src="IMAGE_URL" alt="Plain-language description of what the image shows." loading="lazy" style="max-width: 100%; max-height: 400px; width: auto; height: auto; display: block; margin: 14px auto; border-radius: 6px;" />
+<figcaption><sup>Caption sentence.</sup><br /><sup>Credit: NASA/JPL-Caltech</sup></figcaption>
+</figure>
+<!-- copyright/self-host image: the full-page src is the literal string REPLACE_AFTER_UPLOAD;
+     upload the file to Canvas Files and swap the src after pasting. Never hotlink copyright. -->
+
+
+<!-- EQUATION  (a converted bitmap equation, or [[eq: LaTeX]] in spec text). Exactly the Canvas editor's
+  form: the src is the LaTeX URL-encoded twice, which Canvas renders on request; alt is "LaTeX: " + the
+  LaTeX, and data-equation-content holds the LaTeX itself. The paste-ready page uses the relative src
+  below; the mockup and redline use https://<CANVAS_HOST>/equation_images/... so previews render.
+  The image itself is not styled (finalise_figures leaves equation images alone). An equation alone on
+  its line is centred on its paragraph, as Canvas's Align Center writes it; one inside a sentence stays
+  inline, in the sentence's own <p>. -->
+<p style="text-align: center;"><img class="equation_image" title="P^2 \propto a^3" src="/equation_images/P%255E2%2520%255Cpropto%2520a%255E3?scale=1" alt="LaTeX: P^2 \propto a^3" data-equation-content="P^2 \propto a^3" data-ignore-a11y-check="" /></p>
+
+
+<!-- 5. REFERENCES  (added by attach_refs.py in the verification pass)
+  A superscript marker right after the referenced sentence: -->
+… sentence stating a new fact.<sup class="footnote">[<a href="https://doi.org/10.xxxx/yyyy" target="_blank" rel="noopener">3</a>]</sup>
+
+<!-- and a numbered References list merged under the page's existing References heading: -->
+<ol data-added-refs="1" style="font-size: 0.88em; color: #444;">
+<li>Surname, F. I., et al. 2024, Journal, Volume, Page. <a href="https://doi.org/10.xxxx/yyyy" target="_blank" rel="noopener">https://doi.org/10.xxxx/yyyy</a></li>
+</ol>

@@ -1,0 +1,35 @@
+{
+ "equations": {
+  "6{}^1\\!H^+ \\to\\ {}^4\\!He^{++}+ 2 {}^1\\!H^{+} + 2e^+ + 2\\nu + 2\\gamma": {
+   "checked": "2026-12-01",
+   "detail": "fixture (not fetched)",
+   "ok": true,
+   "status": 200
+  },
+  "M_{Jeans} \\propto \\sqrt{\\frac{T^3}{\\rho}}": {
+   "checked": "2026-12-01",
+   "detail": "fixture (not fetched)",
+   "ok": true,
+   "status": 200
+  },
+  "P^2 = \\frac{4\\pi^2}{GM} a^3": {
+   "checked": "2026-12-01",
+   "detail": "fixture (not fetched)",
+   "ok": true,
+   "status": 200
+  },
+  "c = 3 \\times 10^8": {
+   "checked": "2026-12-01",
+   "detail": "fixture (not fetched)",
+   "ok": true,
+   "status": 200
+  },
+  "v_{\\rm esc} = \\sqrt{2 G M/ R}": {
+   "checked": "2026-12-01",
+   "detail": "fixture (not fetched)",
+   "ok": true,
+   "status": 200
+  }
+ },
+ "host": "swinburne.instructure.com"
+}

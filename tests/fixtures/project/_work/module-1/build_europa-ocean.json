@@ -1,0 +1,23 @@
+{
+  "live": "europa-ocean",
+  "hero": {
+    "module": "Weeks 11 & 12",
+    "section": "Icy moons",
+    "title": "Europa's Hidden Ocean",
+    "hook": "Beneath a shell of ice lies more liquid water than Earth has.",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Europa-moon.jpg",
+    "credit": "Europa from Galileo. Credit: NASA/JPL/DLR (public domain)."
+  },
+  "figures": [
+    {
+      "mode": "after",
+      "anchor": "launched in October 2024",
+      "hotlinkable": true,
+      "filename": "clipper.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Europa_Clipper.jpg",
+      "alt": "Artist's impression of the Europa Clipper spacecraft with its large solar arrays.",
+      "caption": "Europa Clipper will make dozens of close flybys.",
+      "credit": "NASA/JPL-Caltech (public domain)"
+    }
+  ]
+}

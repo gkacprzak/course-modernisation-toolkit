@@ -1,0 +1,67 @@
+{
+  "_file": "topic-3-example-page",
+  "_title": "Example Page Title",
+  "uk_spelling": true,
+  "localise_footnotes": true,
+  "outdated": [
+    {
+      "quote": "over 3900 exoplanets have been found to date",
+      "fix": "more than 6,300 exoplanets have been found to date"
+    },
+    {
+      "quote": "the spacecraft will arrive at the comet in 2014",
+      "fix": "the spacecraft arrived at the comet in 2014 and ended its mission in 2016"
+    }
+  ],
+  "raw": [
+    {
+      "find": "to below 1 m s<sup>-1</sup>",
+      "replace": "to around ten centimetres per second"
+    }
+  ],
+  "additions": [
+    {
+      "anchor": "the first planet around a normal star was found in 1995",
+      "what": "This discovery was so important that its authors were later awarded a Nobel Prize."
+    },
+    {
+      "anchor": "a phrase in the paragraph the equation should follow",
+      "what": "Newton's form of Kepler's third law is [[eq: P^2 = \\frac{4\\pi^2}{GM} a^3]]."
+    }
+  ],
+  "objectives": [
+    "Explain the first concept the page actually teaches.",
+    "Describe the second, using an observable verb.",
+    "Compare the third against something concrete.",
+    "Summarise the fourth outcome the page delivers."
+  ],
+  "self_checks": [
+    {
+      "q": "A core-concept question the page answers?",
+      "a": "A correct, instructive answer, verified like any other fact, grounded in what the page says."
+    },
+    {
+      "q": "A second question testing a different core concept?",
+      "a": "Its answer."
+    },
+    {
+      "q": "A third question spanning the page's key ideas?",
+      "a": "Its answer."
+    }
+  ],
+  "unwrap_links": [
+    "dead-domain.example.com/retired-page",
+    "another-dead-host.example.org/gone"
+  ],
+  "equations": [
+    {
+      "img": "tex/13f64252",
+      "latex": "v_{\\rm esc} = \\sqrt{2GM/R}"
+    },
+    {
+      "img": "tex/f6d69be4",
+      "text": "~",
+      "expect": 2
+    }
+  ]
+}

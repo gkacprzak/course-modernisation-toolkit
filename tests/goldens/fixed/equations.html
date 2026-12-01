@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 1 equations</title><style>
+:root { --ink:#1a1a1a; --muted:#5b6470; --line:#e3e6ea; --bg:#f4f5f7; --card:#fff; --red:#b3261e; --redbg:#fdecea;
+        --blue:#1560d4; --bluebg:#eef4ff; --gold:#fbf7ec; --goldline:#e6a817; --green:#1e6b34; --greenbg:#e6f4ea; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; }
+.wrap { max-width:980px; margin:0 auto; padding:24px 16px 80px; }
+h1 { font-size:1.7em; margin:0 0 4px; color:#0b3d5c; } h2 { font-size:1.3em; margin:0; color:#0b3d5c; }
+.lede { color:var(--muted); margin:0 0 18px; }
+.box { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 18px; margin-bottom:16px; }
+.box ul, .box ol { margin:6px 0 0; padding-left:22px; } .box li { margin:3px 0; }
+.how { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:16px; } .how h3 { margin:0 0 4px; font-size:1.02em; color:#134c73; }
+.toc { columns:2; column-gap:28px; margin:6px 0 0; padding-left:20px; }
+.progress { position:sticky; top:0; z-index:5; background:#0b3d5c; color:#fff; padding:8px 16px; font-size:.92em;
+  display:flex; flex-wrap:wrap; gap:6px 16px; align-items:center; }
+.progress label { margin-left:auto; cursor:pointer; }
+.page { margin:28px 0; } .sub { color:var(--muted); margin:2px 0 10px; font-size:.92em; }
+.banner { border-radius:8px; padding:8px 12px; margin:6px 0 10px; font-size:.9em; }
+.banner.good { background:var(--greenbg); color:var(--green); } .banner.bad { background:var(--redbg); color:var(--red); }
+.card { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--red); border-radius:10px; padding:12px 16px; margin:10px 0; }
+.card.optional { border-left-color:#a7b0ba; } .card.t-converted, .card.t-new { border-left-color:var(--blue); }
+.card.t-needs { border-left-color:var(--goldline); }
+.card.is-done { border-color:#8cc59c; border-left-color:var(--green); background:#f6fbf7; }
+body.no-optional .card.optional, body.no-optional .only-optional { display:none; }
+.head { display:flex; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap; }
+.num { display:inline-block; min-width:24px; text-align:center; background:#0b3d5c; color:#fff; border-radius:12px; font-size:.8em; font-weight:700; }
+.tag { font-size:.72em; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:1px 8px; border-radius:10px; background:var(--redbg); color:var(--red); }
+.tag.optional { background:#eceff1; color:var(--muted); } .tag.converted, .tag.new { background:var(--bluebg); color:var(--blue); }
+.tag.needs, .tag.edits { background:var(--gold); color:#7a5a00; }
+.where { font-size:.85em; color:var(--muted); }
+.tick { margin-left:auto; font-size:.88em; font-weight:600; color:var(--green); cursor:pointer; white-space:nowrap; }
+.what { font-size:.95em; margin-bottom:8px; }
+.chip { display:inline-block; min-width:22px; text-align:center; background:#dbe7ff; border:1px solid #9db8ef; border-radius:4px; padding:0 5px; font-weight:700; }
+.ctx { color:var(--muted); font-size:.92em; margin-bottom:8px; }
+.ctx mark { background:var(--gold); color:#7a5a00; padding:0 3px; border-radius:3px; }
+.cols { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.col { border:1px solid var(--line); border-radius:8px; padding:8px 10px; min-width:0; }
+.lbl { font-size:.72em; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.show { min-height:56px; display:flex; align-items:center; justify-content:center; padding:10px 4px; overflow-x:auto; border-radius:6px; }
+.show.old { background:var(--redbg); color:var(--red); font-size:.85em; } .show.old.working { background:#f3f4f6; color:var(--ink); }
+.show.new { background:var(--bluebg); } .show img { max-width:100%; }
+.para { font-size:.92em; border-radius:6px; padding:4px 10px; overflow-wrap:anywhere; } .para p { margin:4px 0; }
+.para.old { background:var(--redbg); } .para.new { background:var(--bluebg); }
+.para.old img.teximage { outline:1px dashed var(--red); min-width:14px; min-height:16px; vertical-align:middle; }
+.sym-new { background:#dbe7ff; outline:2px solid var(--blue); border-radius:2px; padding:0 2px; font-weight:700; }
+.meta { font-size:.82em; color:var(--muted); margin:4px 0 0; }
+.badge { display:inline-block; padding:1px 8px; border-radius:10px; font-size:.9em; font-weight:600; }
+.badge.green { background:var(--greenbg); color:var(--green); } .badge.red { background:var(--redbg); color:var(--red); }
+.badge.grey { background:#eceff1; color:var(--muted); }
+.latex { margin-top:10px; }
+.copyrow { display:flex; gap:8px; align-items:flex-start; margin-top:4px; }
+.copyrow code, .copyrow pre, pre { flex:1; min-width:0; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.86em;
+  background:#f6f7f9; border:1px solid var(--line); border-radius:6px; padding:6px 8px; margin:0; white-space:pre-wrap; word-break:break-all; }
+button { font:inherit; font-size:.85em; font-weight:600; color:#fff; background:var(--blue); border:0; border-radius:6px; padding:6px 12px; cursor:pointer; white-space:nowrap; }
+button:hover { background:#0f4fb0; }
+details summary { cursor:pointer; color:var(--blue); font-size:.88em; margin-top:8px; }
+.fixnote { background:var(--gold); border-left:4px solid var(--goldline); border-radius:6px; padding:8px 12px; margin-top:10px; font-size:.9em; }
+.fixnote.soft { background:#f6f7f9; border-left-color:#a7b0ba; } .fixnote.bad { background:var(--redbg); border-left-color:var(--red); }
+.fixnote ol { margin:4px 0 0; padding-left:20px; }
+.checks { margin-top:10px; font-size:.88em; border-top:1px dashed var(--line); padding-top:8px; }
+.checks ul { margin:4px 0 0; padding-left:20px; } .checks .row { margin-top:4px; }
+.verdict { display:inline-block; padding:1px 8px; border-radius:10px; font-weight:700; font-size:.92em; }
+.verdict.v-ok { background:var(--greenbg); color:var(--green); } .verdict.v-fix { background:var(--redbg); color:var(--red); }
+.verdict.v-note { background:var(--gold); color:#7a5a00; } .verdict.v-none { background:#eceff1; color:var(--muted); }
+.note { background:var(--card); border:1px dashed #b8bec6; border-radius:10px; padding:12px 16px; margin:18px 0; font-size:.92em; }
+a { color:var(--blue); }
+@media (max-width:760px) { .cols, .how { grid-template-columns:1fr; } .toc { columns:1; } .copyrow { flex-direction:column; } }
+</style></head><body data-store="equation-sheet">
+<div class="progress"><strong>Module 1 equations</strong> <span>6 item(s)</span></div>
+<div class="wrap">
+<h1>Module 1 equations</h1>
+<p class="lede">Every equation and typed symbol in module 1: the old picture beside what Canvas will draw, the words around it, the automatic checks, and whether it is verified and reviewed. The numbers match the equation checkers' worksheet (<code>_work/module-1/equations-review.md</code>), and each equation on the difference pages links here.</p><div class="box"><ul><li>5 equation(s): 5 verified against Canvas, 5 recorded as reviewed (<code>equations.py approve</code>; the gate refuses the rest).</li><li>1 symbol picture(s) typed as text.</li></ul></div>
+<div class="box"><p style="margin:0 0 4px">Pages:</p><ol class="toc"><li><a href="#eq-module-1-jupiter">jupiter</a> (6)</li></ol></div>
+
+
+<section class="page" id="eq-module-1-jupiter"><h2>jupiter</h2><p class="sub"><a href="jupiter--CHANGES.html">difference page (redline)</a> &middot; <a href="../full-page/jupiter--FULL-PAGE.html">paste-ready page</a></p>
+<div class="card t-converted" id="eq-module-1-jupiter-tex-13f64252"><div class="head"><span class="num">1</span><span class="tag converted">Converted from a picture</span></div><div class="ctx">&hellip;otation period is just under 10 hours. The escape speed is defined as: <mark>[here]</mark> Light travels at metres per second. The proton chain in the Sun runs: &hellip;</div><div class="cols"><div class="col"><div class="lbl">Old picture (on the retired site, no longer loads)</div><div class="show old"><code>$ v_{\rm esc} = \sqrt{2 G M/ R}  $</code></div><div class="meta">picture <code>tex/13f64252</code>; its alt text, as stored, is shown</div></div><div class="col"><div class="lbl">Canvas equation</div><div class="show new"><img class="equation_image" title="v_{\rm esc} = \sqrt{2 G M/ R}" src="https://swinburne.instructure.com/equation_images/v_%257B%255Crm%2520esc%257D%2520%253D%2520%255Csqrt%257B2%2520G%2520M%252F%2520R%257D?scale=1" alt="LaTeX: v_{\rm esc} = \sqrt{2 G M/ R}" data-equation-content="v_{\rm esc} = \sqrt{2 G M/ R}" data-ignore-a11y-check="" /></div><div class="meta"><span class="badge green">renders in Canvas</span></div></div></div><div class="checks"><div><strong>Automatic checks:</strong> none raised</div><div class="row"><strong>Recorded review:</strong> reviewed by fixture on 2026-12-01</div></div><div class="latex"><span class="lbl">LaTeX</span><div class="copyrow"><code>v_{\rm esc} = \sqrt{2 G M/ R}</code></div></div><details><summary>The HTML that goes into Canvas</summary><pre>&lt;img class=&quot;equation_image&quot; title=&quot;v_{\rm esc} = \sqrt{2 G M/ R}&quot; src=&quot;/equation_images/v_%257B%255Crm%2520esc%257D%2520%253D%2520%255Csqrt%257B2%2520G%2520M%252F%2520R%257D?scale=1&quot; alt=&quot;LaTeX: v_{\rm esc} = \sqrt{2 G M/ R}&quot; data-equation-content=&quot;v_{\rm esc} = \sqrt{2 G M/ R}&quot; data-ignore-a11y-check=&quot;&quot; /&gt;</pre></details></div>
+<div class="card t-converted" id="eq-module-1-jupiter-tex-aaaa1111"><div class="head"><span class="num">2</span><span class="tag converted">Converted from a picture</span></div><div class="ctx">&hellip; just under 10 hours. The escape speed is defined as: Light travels at <mark>[here]</mark> metres per second. The proton chain in the Sun runs: The cloud tops ar&hellip;</div><div class="cols"><div class="col"><div class="lbl">Old picture (on the retired site, no longer loads)</div><div class="show old"><code>$ c = 3 × 10^8 $</code></div><div class="meta">picture <code>tex/aaaa1111</code>; its alt text, as stored, is shown</div></div><div class="col"><div class="lbl">Canvas equation</div><div class="show new"><img class="equation_image" title="c = 3 \times 10^8" src="https://swinburne.instructure.com/equation_images/c%2520%253D%25203%2520%255Ctimes%252010%255E8?scale=1" alt="LaTeX: c = 3 \times 10^8" data-equation-content="c = 3 \times 10^8" data-ignore-a11y-check="" /></div><div class="meta"><span class="badge green">renders in Canvas</span></div></div></div><div class="checks"><div><strong>Automatic checks:</strong> none raised</div><div class="row"><strong>Recorded review:</strong> reviewed by fixture on 2026-12-01</div></div><div class="latex"><span class="lbl">LaTeX</span><div class="copyrow"><code>c = 3 \times 10^8</code></div></div><details><summary>The HTML that goes into Canvas</summary><pre>&lt;img class=&quot;equation_image&quot; title=&quot;c = 3 \times 10^8&quot; src=&quot;/equation_images/c%2520%253D%25203%2520%255Ctimes%252010%255E8?scale=1&quot; alt=&quot;LaTeX: c = 3 \times 10^8&quot; data-equation-content=&quot;c = 3 \times 10^8&quot; data-ignore-a11y-check=&quot;&quot; /&gt;</pre></details></div>
+<div class="card t-converted" id="eq-module-1-jupiter-tex-cbf878a2"><div class="head"><span class="num">3</span><span class="tag converted">Converted from a picture</span></div><div class="ctx">&hellip; Light travels at metres per second. The proton chain in the Sun runs: <mark>[here]</mark> The cloud tops are cold (110 K), and the Jeans mass of a gas cloud sca&hellip;</div><div class="cols"><div class="col"><div class="lbl">Old picture (on the retired site, no longer loads)</div><div class="show old"><code>$  6{}^1\!H^+ \to\ {}^4\!He^{++}+ 2 {}^1\!H^{&lt;ins&gt;} + 2e^&lt;/ins&gt; + 2\nu + 2\gamma   $</code></div><div class="meta">picture <code>tex/cbf878a2</code>; its alt text, as stored, is shown</div></div><div class="col"><div class="lbl">Canvas equation</div><div class="show new"><img class="equation_image" title="6{}^1\!H^+ \to\ {}^4\!He^{++}+ 2 {}^1\!H^{+} + 2e^+ + 2\nu + 2\gamma" src="https://swinburne.instructure.com/equation_images/6%257B%257D%255E1%255C%2521H%255E%252B%2520%255Cto%255C%2520%257B%257D%255E4%255C%2521He%255E%257B%252B%252B%257D%252B%25202%2520%257B%257D%255E1%255C%2521H%255E%257B%252B%257D%2520%252B%25202e%255E%252B%2520%252B%25202%255Cnu%2520%252B%25202%255Cgamma?scale=1" alt="LaTeX: 6{}^1\!H^+ \to\ {}^4\!He^{++}+ 2 {}^1\!H^{+} + 2e^+ + 2\nu + 2\gamma" data-equation-content="6{}^1\!H^+ \to\ {}^4\!He^{++}+ 2 {}^1\!H^{+} + 2e^+ + 2\nu + 2\gamma" data-ignore-a11y-check="" /></div><div class="meta"><span class="badge green">renders in Canvas</span></div></div></div><div class="checks"><div><strong>Automatic checks:</strong> none raised</div><div class="row"><strong>Recorded review:</strong> reviewed by fixture on 2026-12-01</div></div><div class="latex"><span class="lbl">LaTeX</span><div class="copyrow"><code>6{}^1\!H^+ \to\ {}^4\!He^{++}+ 2 {}^1\!H^{+} + 2e^+ + 2\nu + 2\gamma</code></div></div><details><summary>The HTML that goes into Canvas</summary><pre>&lt;img class=&quot;equation_image&quot; title=&quot;6{}^1\!H^+ \to\ {}^4\!He^{++}+ 2 {}^1\!H^{+} + 2e^+ + 2\nu + 2\gamma&quot; src=&quot;/equation_images/6%257B%257D%255E1%255C%2521H%255E%252B%2520%255Cto%255C%2520%257B%257D%255E4%255C%2521He%255E%257B%252B%252B%257D%252B%25202%2520%257B%257D%255E1%255C%2521H%255E%257B%252B%257D%2520%252B%25202e%255E%252B%2520%252B%25202%255Cnu%2520%252B%25202%255Cgamma?scale=1&quot; alt=&quot;LaTeX: 6{}^1\!H^+ \to\ {}^4\!He^{++}+ 2 {}^1\!H^{+} + 2e^+ + 2\nu + 2\gamma&quot; data-equation-content=&quot;6{}^1\!H^+ \to\ {}^4\!He^{++}+ 2 {}^1\!H^{+} + 2e^+ + 2\nu + 2\gamma&quot; data-ignore-a11y-check=&quot;&quot; /&gt;</pre></details></div>
+<div class="card t-converted" id="eq-module-1-jupiter-tex-f6d69be4"><div class="head"><span class="num">4</span><span class="tag converted">Symbol typed as text</span></div><div class="ctx">&hellip;er second. The proton chain in the Sun runs: The cloud tops are cold ( <mark>[here]</mark> 110 K), and the Jeans mass of a gas cloud scales as: Have a look at th&hellip;</div><div class="cols"><div class="col"><div class="lbl">Old picture (on the retired site, no longer loads)</div><div class="show old"><code>$ \sim $</code></div><div class="meta">picture <code>tex/f6d69be4</code>; its alt text, as stored, is shown</div></div><div class="col"><div class="lbl">Typed as text</div><div class="show new"><span class="sym-new" style="font-size:1.4em">~</span></div><div class="meta"></div></div></div></div>
+<div class="card t-converted" id="eq-module-1-jupiter-files-1007"><div class="head"><span class="num">5</span><span class="tag converted">Converted from a picture</span></div><div class="ctx">&hellip;ud tops are cold (110 K), and the Jeans mass of a gas cloud scales as: <mark>[here]</mark> Have a look at the bands in the image below. The Great Red Spot The Gr&hellip;</div><div class="cols"><div class="col"><div class="lbl">Old picture</div><div class="show old"><code>$ M_{Jeans} \propto \sqrt{\frac{T^3}{\rho}} $</code></div><div class="meta">picture <code>files/1007</code>; its alt text, as stored, is shown</div></div><div class="col"><div class="lbl">Canvas equation</div><div class="show new"><img class="equation_image" title="M_{Jeans} \propto \sqrt{\frac{T^3}{\rho}}" src="https://swinburne.instructure.com/equation_images/M_%257BJeans%257D%2520%255Cpropto%2520%255Csqrt%257B%255Cfrac%257BT%255E3%257D%257B%255Crho%257D%257D?scale=1" alt="LaTeX: M_{Jeans} \propto \sqrt{\frac{T^3}{\rho}}" data-equation-content="M_{Jeans} \propto \sqrt{\frac{T^3}{\rho}}" data-ignore-a11y-check="" /></div><div class="meta"><span class="badge green">renders in Canvas</span></div></div></div><div class="checks"><div><strong>Automatic checks:</strong> none raised</div><div class="row"><strong>Recorded review:</strong> reviewed by fixture on 2026-12-01</div></div><div class="latex"><span class="lbl">LaTeX</span><div class="copyrow"><code>M_{Jeans} \propto \sqrt{\frac{T^3}{\rho}}</code></div></div><details><summary>The HTML that goes into Canvas</summary><pre>&lt;img class=&quot;equation_image&quot; title=&quot;M_{Jeans} \propto \sqrt{\frac{T^3}{\rho}}&quot; src=&quot;/equation_images/M_%257BJeans%257D%2520%255Cpropto%2520%255Csqrt%257B%255Cfrac%257BT%255E3%257D%257B%255Crho%257D%257D?scale=1&quot; alt=&quot;LaTeX: M_{Jeans} \propto \sqrt{\frac{T^3}{\rho}}&quot; data-equation-content=&quot;M_{Jeans} \propto \sqrt{\frac{T^3}{\rho}}&quot; data-ignore-a11y-check=&quot;&quot; /&gt;</pre></details></div>
+<div class="card t-new" id="eq-module-1-jupiter-eq-e6426c9d"><div class="head"><span class="num">6</span><span class="tag new">Written in the spec, or already on the page</span></div><div class="ctx">&hellip;avels at metres per second. In Newton&#x27;s form, Kepler&#x27;s third law reads <mark>[here]</mark> . The proton chain in the Sun runs:&hellip;</div><div class="cols"><div class="col"><div class="lbl">Before</div><div class="show old working"><em>No picture: an equation written in the spec, or one already on the page.</em></div><div class="meta"></div></div><div class="col"><div class="lbl">Canvas equation</div><div class="show new"><img class="equation_image" title="P^2 = \frac{4\pi^2}{GM} a^3" src="https://swinburne.instructure.com/equation_images/P%255E2%2520%253D%2520%255Cfrac%257B4%255Cpi%255E2%257D%257BGM%257D%2520a%255E3?scale=1" alt="LaTeX: P^2 = \frac{4\pi^2}{GM} a^3" data-equation-content="P^2 = \frac{4\pi^2}{GM} a^3" data-ignore-a11y-check="" /></div><div class="meta"><span class="badge green">renders in Canvas</span></div></div></div><div class="checks"><div><strong>Automatic checks:</strong> none raised</div><div class="row"><strong>Recorded review:</strong> reviewed by fixture on 2026-12-01</div></div><div class="latex"><span class="lbl">LaTeX</span><div class="copyrow"><code>P^2 = \frac{4\pi^2}{GM} a^3</code></div></div><details><summary>The HTML that goes into Canvas</summary><pre>&lt;img class=&quot;equation_image&quot; title=&quot;P^2 = \frac{4\pi^2}{GM} a^3&quot; src=&quot;/equation_images/P%255E2%2520%253D%2520%255Cfrac%257B4%255Cpi%255E2%257D%257BGM%257D%2520a%255E3?scale=1&quot; alt=&quot;LaTeX: P^2 = \frac{4\pi^2}{GM} a^3&quot; data-equation-content=&quot;P^2 = \frac{4\pi^2}{GM} a^3&quot; data-ignore-a11y-check=&quot;&quot; /&gt;</pre></details></div></section>
+
+</div><script>
+(function () {
+  var KEY = document.body.getAttribute('data-store') || 'equation-sheet';
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { state = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  var boxes = document.querySelectorAll('input[data-card]');
+  function refresh() {
+    var n = {must: 0, opt: 0};
+    boxes.forEach(function (b) {
+      var card = document.getElementById(b.getAttribute('data-anchor'));
+      if (card) card.classList.toggle('is-done', b.checked);
+      if (b.checked) n[card && card.classList.contains('optional') ? 'opt' : 'must']++;
+    });
+    document.querySelectorAll('.count-must').forEach(function (el) { el.textContent = n.must; });
+    document.querySelectorAll('.count-opt').forEach(function (el) { el.textContent = n.opt; });
+  }
+  boxes.forEach(function (b) {
+    b.checked = !!state[b.getAttribute('data-card')];
+    b.addEventListener('change', function () { state[b.getAttribute('data-card')] = b.checked; save(); refresh(); });
+  });
+  refresh();
+  var hide = document.getElementById('hide-optional');
+  if (hide) {
+    var apply = function () { document.body.classList.toggle('no-optional', hide.checked); };
+    try { hide.checked = localStorage.getItem(KEY + '-hide') === '1'; } catch (e) {}
+    hide.addEventListener('change', function () { try { localStorage.setItem(KEY + '-hide', hide.checked ? '1' : '0'); } catch (e) {} apply(); });
+    apply();
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta); return ok;
+  }
+  document.querySelectorAll('button[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = document.getElementById(btn.getAttribute('data-copy')).textContent;
+      var label = btn.textContent;
+      function done(ok) { btn.textContent = ok ? 'Copied' : 'Select and copy it by hand'; setTimeout(function () { btn.textContent = label; }, 1500); }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+      } else { done(fallbackCopy(text)); }
+    });
+  });
+})();
+</script></body></html>

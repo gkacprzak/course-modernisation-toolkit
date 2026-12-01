@@ -1,0 +1,35 @@
+{
+  "live": "topic-3-example-page",
+  "hero": {
+    "module": "Weeks 5 & 6",
+    "section": "Section Name",
+    "title": "Example Page Title",
+    "hook": "One striking sentence that sets up the page and makes a student want to read on.",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/x/xx/Example_hero_image.jpg",
+    "credit": "What the hero shows. Credit: NASA/ESO/… (public domain).",
+    "bg_pos": "center",
+    "keep_top_figure": false
+  },
+  "figures": [
+    {
+      "mode": "after",
+      "anchor": "a plain-text phrase in a <p> where this figure should follow",
+      "hotlinkable": true,
+      "filename": "descriptive-name.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/y/yy/Example_figure.jpg",
+      "alt": "Plain-language description of what the image shows, for screen readers.",
+      "caption": "An accurate caption that teaches something and does not over-claim.",
+      "credit": "NASA/JPL-Caltech (public domain)"
+    },
+    {
+      "mode": "replace_figure",
+      "old_marker": "unique caption text inside an existing <figure> to replace",
+      "hotlinkable": false,
+      "filename": "copyright-image-selfhosted.jpg",
+      "url": "unused for self-host; mockup uses ../new-images/<filename>",
+      "alt": "Description of the replacement image.",
+      "caption": "Caption for the swapped figure.",
+      "credit": "Author, Year, Journal (reproduced under educational licence)"
+    }
+  ]
+}

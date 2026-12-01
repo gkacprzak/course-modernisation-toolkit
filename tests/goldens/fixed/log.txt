@@ -1,0 +1,90 @@
+$ scripts/build_page.py 1 jupiter
+exit=0
+    note: hero: replaced the title and the first figure ("Jupiter – imaged by Voyager 1, 1979–1980."); set "keep_top_figure": true in the hero to keep that figure
+    note: kept the link on "moons" in: Jupiter has 95 confirmed moons, the second most of
+    note: equations: converted 4, typed 1 symbol(s) as text
+Wrote <BASE>/Module-1-Test/mockups/jupiter--MIDDLE-GROUND.html (11234 chars)
+
+$ scripts/build_page.py 1 jupiter fullpage
+exit=0
+    note: hero: replaced the title and the first figure ("Jupiter – imaged by Voyager 1, 1979–1980."); set "keep_top_figure": true in the hero to keep that figure
+    note: kept the link on "moons" in: Jupiter has 95 confirmed moons, the second most of
+    note: equations: converted 4, typed 1 symbol(s) as text
+Wrote <BASE>/Module-1-Test/full-page/jupiter--FULL-PAGE.html (9602 chars) | leftover viewer/files refs: 0
+    NOTE: 1 REPLACE_AFTER_UPLOAD placeholder(s) to self-host.
+
+$ scripts/attach_refs.py 1 jupiter
+exit=0
+=== jupiter
+  [jupiter--FULL-PAGE.html] refs=4 markers=5/5
+  [jupiter--MIDDLE-GROUND.html] refs=4 markers=5/5
+  dropped 2 (not included / unresolved): belt-depth, excluded-fact
+
+$ scripts/build_redline.py 1 jupiter
+exit=0
+Wrote <BASE>/Module-1-Test/changes-highlighted/jupiter--CHANGES.html (19191 chars) | added-blocks=13 removed-blocks=5 ins=9 del=9 auto=24 equations=4 symbols=1 links-removed=3
+
+$ scripts/build_page.py 1 europa-ocean
+exit=0
+    note: hero: added above the page (it does not open with its title heading)
+Wrote <BASE>/Module-1-Test/mockups/europa-ocean--MIDDLE-GROUND.html (5180 chars)
+
+$ scripts/build_page.py 1 europa-ocean fullpage
+exit=0
+    note: hero: added above the page (it does not open with its title heading)
+Wrote <BASE>/Module-1-Test/full-page/europa-ocean--FULL-PAGE.html (3742 chars) | leftover viewer/files refs: 0
+
+$ scripts/attach_refs.py 1 europa-ocean
+exit=0
+=== europa-ocean
+  [europa-ocean--FULL-PAGE.html] refs=2 markers=2/2
+  [europa-ocean--MIDDLE-GROUND.html] refs=2 markers=2/2
+
+$ scripts/build_redline.py 1 europa-ocean
+exit=0
+Wrote <BASE>/Module-1-Test/changes-highlighted/europa-ocean--CHANGES.html (8268 chars) | added-blocks=6 removed-blocks=0 ins=5 del=4 auto=6 equations=0 links-removed=0
+
+$ scripts/equations.py sweep 1
+exit=0
+
+== jupiter
+  [in spec] tex/13f64252 156x26
+      LaTeX: v_{\rm esc} = \sqrt{2 G M/ R}
+      ...otation period is just under 10 hours. The escape speed is defined as: [IMAGE] Light travels at metres per second. The proton chain in the Sun runs: ...
+  [in spec] tex/aaaa1111 120x20
+      LaTeX: c = 3 \times 10^8
+      ... just under 10 hours. The escape speed is defined as: Light travels at [IMAGE] metres per second. The proton chain in the Sun runs: The cloud tops ar...
+  [in spec] tex/cbf878a2 374x22
+      LaTeX: 6{}^1\!H^+ \to\ {}^4\!He^{++}+ 2 {}^1\!H^{+} + 2e^+ + 2\nu + 2\gamma   (suggested repair)
+      alt problem: it contains HTML markup left by the old CMS (6{}^1\!H^+ \to\ {}^4\!He^{++}+ 2 {}^1\!H^{<ins>} + 2e^</ins>); write the LaTeX out
+      ... Light travels at metres per second. The proton chain in the Sun runs: [IMAGE] The cloud tops are cold (110 K), and the Jeans mass of a gas cloud sca...
+  [in spec] tex/f6d69be4 15x6
+      ...er second. The proton chain in the Sun runs: The cloud tops are cold ( [IMAGE] 110 K), and the Jeans mass of a gas cloud scales as: Have a look at th...
+  [PICTURE that still displays, alt is raw LaTeX; in spec] files/1007 size ?
+      LaTeX: M_{Jeans} \propto \sqrt{\frac{T^3}{\rho}}
+      ...ud tops are cold (110 K), and the Jeans mass of a gas cloud scales as: [IMAGE] Have a look at the bands in the image below. The Great Red Spot The Gr...
+
+$ scripts/equations.py review 1
+exit=0
+Wrote <BASE>/_work/module-1/equations-review.md (6 item(s)). Give it to the two equation checkers (prompts/2-verification-review.md).
+Wrote <BASE>/Module-1-Test/changes-highlighted/equations.html (the module's equations sheet).
+
+$ scripts/gate.py 1
+exit=0
+GATE: 2 page(s); expected course id = 12345
+
+— jupiter--FULL-PAGE.html
+    warn  1 REPLACE_AFTER_UPLOAD placeholder(s) — upload + swap before paste
+
+GATE PASSED: no ship-blockers. (Review any warns above.)
+
+$ scripts/progress.py
+exit=0
+
+== Module 1  (Module-1-Test)   drop-zone files: 2 (0 awaiting paste)
+    live spec  bld  ref page refs     gate   key  [stage]
+       y  y    y    y    y      y       ok   europa-ocean  [DONE]
+       y  y    y    y    y      y       ok   jupiter  [DONE]
+
+SUMMARY: 2/2 pages built; 2/2 DONE (references attached, gate-clean).
+NEXT: nothing outstanding — every page is built, referenced and gate-clean.

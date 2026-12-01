@@ -1,0 +1,59 @@
+{
+  "refs": [
+    {
+      "fact_id": "moon-count",
+      "anchor": "the second most of any planet after Saturn",
+      "url": "https://doi.org/10.5555/fixture.moons",
+      "citation": "Sheppard, S. S. & Jewitt, D. C. 2003, Nature, 423, 261",
+      "doi": "10.5555/fixture.moons",
+      "is_paper": true
+    },
+    {
+      "fact_id": "juno-arrival",
+      "anchor": "arrived at Jupiter in 2016",
+      "url": "https://doi.org/10.5555/fixture.juno",
+      "citation": "Bolton, S. J., et al. 2017, Space Science Reviews, 213, 5",
+      "doi": "10.5555/fixture.juno",
+      "is_paper": true
+    },
+    {
+      "fact_id": "grs-age",
+      "anchor": "has been observed for at least 190 years",
+      "url": "https://doi.org/10.5555/fixture.grs",
+      "citation": "Simon, A. A., et al. 2018, AJ, 155, 151",
+      "doi": "10.5555/fixture.grs",
+      "is_paper": true
+    },
+    {
+      "fact_id": "grs-shrinking",
+      "anchor": "about 1.3 times as wide as Earth",
+      "url": "https://doi.org/10.5555/fixture.grs",
+      "citation": "Simon, A. A., et al. 2018, AJ, 155, 151",
+      "doi": "10.5555/fixture.grs",
+      "is_paper": true
+    },
+    {
+      "fact_id": "belt-depth",
+      "anchor": "extend roughly 3000 km below",
+      "url": "https://science.nasa.gov/mission/juno/",
+      "citation": "NASA 2026, Juno Mission Overview",
+      "is_paper": false,
+      "resolves": false
+    },
+    {
+      "fact_id": "excluded-fact",
+      "anchor": "rotation period is just under",
+      "url": "https://doi.org/10.5555/fixture.excluded",
+      "citation": "Excluded, A. 2000, Nowhere, 1, 1",
+      "include": false
+    },
+    {
+      "fact_id": "jpl-fact",
+      "anchor": "with a strong magnetic field",
+      "url": "https://ssd.jpl.nasa.gov/sats/elem/",
+      "label": "JPL Solar System Dynamics – Planetary Satellite Elements",
+      "is_paper": false,
+      "resolves": false
+    }
+  ]
+}

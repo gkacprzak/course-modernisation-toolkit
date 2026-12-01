@@ -1,0 +1,62 @@
+$ scripts/build_page.py 1 jupiter
+exit=0
+Wrote <BASE>/Module-1-Test/mockups/jupiter--MIDDLE-GROUND.html (10388 chars)
+
+$ scripts/build_page.py 1 jupiter fullpage
+exit=0
+Wrote <BASE>/Module-1-Test/full-page/jupiter--FULL-PAGE.html (8886 chars) | leftover viewer/files refs: 0
+    NOTE: 1 REPLACE_AFTER_UPLOAD placeholder(s) to self-host.
+
+$ scripts/attach_refs.py 1 jupiter
+exit=0
+=== jupiter
+  [jupiter--FULL-PAGE.html] refs=4 markers=5/5
+  [jupiter--MIDDLE-GROUND.html] refs=4 markers=5/5
+  dropped 2 (not included / unresolved): belt-depth, excluded-fact
+
+$ scripts/build_redline.py 1 jupiter
+exit=0
+Wrote <BASE>/Module-1-Test/changes-highlighted/jupiter--CHANGES.html (14837 chars) | added-blocks=12 removed-blocks=3 ins=8 del=8
+
+$ scripts/build_page.py 1 europa-ocean
+exit=0
+Wrote <BASE>/Module-1-Test/mockups/europa-ocean--MIDDLE-GROUND.html (5181 chars)
+
+$ scripts/build_page.py 1 europa-ocean fullpage
+exit=0
+Wrote <BASE>/Module-1-Test/full-page/europa-ocean--FULL-PAGE.html (3743 chars) | leftover viewer/files refs: 0
+
+$ scripts/attach_refs.py 1 europa-ocean
+exit=0
+=== europa-ocean
+  [europa-ocean--FULL-PAGE.html] refs=2 markers=2/2
+  [europa-ocean--MIDDLE-GROUND.html] refs=2 markers=2/2
+
+$ scripts/build_redline.py 1 europa-ocean
+exit=0
+Wrote <BASE>/Module-1-Test/changes-highlighted/europa-ocean--CHANGES.html (6514 chars) | added-blocks=5 removed-blocks=0 ins=5 del=4
+
+$ scripts/gate.py 1
+exit=1
+GATE: 2 page(s); expected course id = 12345
+
+— jupiter--FULL-PAGE.html
+    FAIL  raw-LaTeX alt text: "$ v_{\rm esc} = \sqrt{2 G M/ R}  $"
+    FAIL  raw-LaTeX alt text: "$ c = 3 × 10^8 $"
+    FAIL  raw-LaTeX alt text: "$  6{}^1\!H^+ \to\ {}^4\!He^{++}+ 2 {}^1"
+    FAIL  raw-LaTeX alt text: "$ \sim $"
+    FAIL  raw-LaTeX alt text: "$ M_{Jeans} \propto \sqrt{\frac{T^3}{\rh"
+    warn  1 REPLACE_AFTER_UPLOAD placeholder(s) — upload + swap before paste
+
+GATE FAILED: 5 ship-blocker(s). Fix at the spec/config (or bespoke HTML) layer, rebuild, re-attach, and re-run.
+
+$ scripts/progress.py
+exit=0
+
+== Module 1  (Module-1-Test)   live-html files present: 2
+   spec  bld  ref  page     gate   key
+    y   y   y    y         ok   europa-ocean
+    y   y   y    y    FAIL(5)   jupiter
+
+SUMMARY: 2/2 pages built; 1/2 gate-clean.
+NEXT: module 1  jupiter  (built, gate FAIL(5))

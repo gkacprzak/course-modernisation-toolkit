@@ -1,0 +1,76 @@
+{
+  "live": "jupiter",
+  "hero": {
+    "module": "Weeks 3 & 4",
+    "section": "Giant planets",
+    "title": "Jupiter",
+    "hook": "The largest planet holds more than twice the mass of all the others combined.",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Jupiter_and_its_shrunken_Great_Red_Spot.jpg",
+    "credit": "Jupiter from Hubble. Credit: NASA, ESA, A. Simon (public domain).",
+    "bg_pos": "center 40%"
+  },
+  "figures": [
+    {
+      "mode": "after",
+      "anchor": "arrived at Jupiter in 2016",
+      "hotlinkable": true,
+      "filename": "juno.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Juno_spacecraft.jpg",
+      "alt": "Artist's impression of the Juno spacecraft above Jupiter's clouds.",
+      "caption": "Juno has orbited Jupiter since 2016.",
+      "credit": "NASA/JPL-Caltech (public domain)"
+    },
+    {
+      "mode": "replace_figure",
+      "old_marker": "The Great Red Spot as seen in 1979",
+      "hotlinkable": true,
+      "filename": "grs-juno.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Great_Red_Spot_Juno.jpg",
+      "alt": "Close-up of the Great Red Spot, a red oval storm surrounded by swirling clouds.",
+      "caption": "The Great Red Spot – imaged by Juno in 2019.",
+      "credit": "NASA/JPL-Caltech/SwRI/MSSS (public domain)"
+    },
+    {
+      "mode": "replace_img",
+      "old_src": "files/1002",
+      "hotlinkable": true,
+      "filename": "bands.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Jupiter_bands.jpg",
+      "alt": "Jupiter's alternating pale zones and dark belts.",
+      "caption": "Pale zones and dark belts.",
+      "credit": "NASA (public domain)"
+    },
+    {
+      "mode": "after",
+      "anchor": "Temperatures at the cloud tops",
+      "hotlinkable": true,
+      "filename": "sl9.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Shoemaker–Levy_9_impact.jpg",
+      "alt": "Dark impact scars from comet fragments in Jupiter's southern hemisphere.",
+      "caption": "Impact scars from comet Shoemaker–Levy 9 in 1994.",
+      "credit": "Hubble Space Telescope Comet Team, NASA (public domain)"
+    },
+    {
+      "mode": "replace_after_heading",
+      "anchor": "The moons",
+      "nth": 3,
+      "hotlinkable": false,
+      "filename": "callisto-juno.jpg",
+      "url": "unused",
+      "alt": "Callisto's heavily cratered surface.",
+      "caption": "Callisto, the most heavily cratered body known.",
+      "credit": "Example Author 2020, Example Journal (educational licence)"
+    },
+    {
+      "mode": "after",
+      "anchor": "The moons",
+      "is_heading": true,
+      "hotlinkable": true,
+      "filename": "galilean.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Galilean_moons.jpg",
+      "alt": "Io, Europa, Ganymede and Callisto shown side by side at the same scale.",
+      "caption": "The four Galilean moons to scale.",
+      "credit": "NASA/JPL/DLR (public domain)"
+    }
+  ]
+}

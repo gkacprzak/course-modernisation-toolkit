@@ -1,0 +1,19 @@
+{
+  "refs": [
+    {
+      "fact_id": "induced-field",
+      "anchor": "has an induced magnetic field",
+      "url": "https://doi.org/10.5555/fixture.induced",
+      "citation": "Kivelson, M. G., et al. 2000, Science, 289, 1340",
+      "doi": "10.5555/fixture.induced",
+      "is_paper": true
+    },
+    {
+      "fact_id": "clipper-launch",
+      "anchor": "launched in October 2024",
+      "url": "https://science.nasa.gov/mission/europa-clipper/",
+      "citation": "NASA 2026, Europa Clipper Mission Overview",
+      "is_paper": false
+    }
+  ]
+}

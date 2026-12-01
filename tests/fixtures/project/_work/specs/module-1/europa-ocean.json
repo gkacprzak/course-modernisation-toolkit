@@ -1,0 +1,28 @@
+{
+  "_file": "europa-ocean",
+  "_title": "Europa's Hidden Ocean",
+  "uk_spelling": true,
+  "outdated": [
+    {
+      "quote": "A future mission called Europa Clipper is planned to launch in the 2020s.",
+      "fix": "The Europa Clipper mission launched in October 2024 and is due to reach Jupiter in 2030."
+    }
+  ],
+  "additions": [
+    {
+      "anchor": "suggesting a salty ocean beneath",
+      "what": "The ocean may hold more than twice as much water as all of Earth's oceans combined."
+    }
+  ],
+  "objectives": [
+    "Explain the evidence for an ocean beneath Europa's ice.",
+    "Describe how the Europa Clipper mission will study it.",
+    "Evaluate whether Europa could support life."
+  ],
+  "self_checks": [
+    {"q": "How did Galileo detect Europa's ocean?", "a": "From an induced magnetic field, which needs a salty, electrically conducting layer."},
+    {"q": "When will Europa Clipper reach Jupiter?", "a": "In 2030, after launching in 2024."},
+    {"q": "Why do plumes matter?", "a": "They could let a spacecraft sample the ocean without drilling through the ice."}
+  ],
+  "selfcheck_before": "Overview"
+}

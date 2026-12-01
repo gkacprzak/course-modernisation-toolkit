@@ -1,0 +1,1205 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course Modernisation Toolkit 1.2</title>
+<meta name="description" content="Bring a Canvas course up to date, page by page, with an AI coding assistant: every original word kept, every new fact checked and cited, paste-ready HTML out, with pictures of equations rebuilt as checked Canvas equations. How to install and use version 1.2.">
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root {
+  --bg: #f8f6f1; --surface: #ffffff; --ink: #18212b; --muted: #5a6572; --line: #e3dfd5;
+  --navy: #0b1a28; --gold: #e6a817; --gold-ink: #8a5f00; --gold-soft: #fbf4e2;
+  --accent: #1d5d96; --code-bg: #f1eee6; --ok: #1e7a46; --warn-bg: #fff4d6; --warn-line: #e6a817;
+  --shadow: 0 1px 2px rgba(16,24,32,.06), 0 4px 14px rgba(16,24,32,.05);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d131a; --surface: #141c25; --ink: #e5eaf0; --muted: #9ba7b4; --line: #26323f;
+    --gold: #f0b93a; --gold-ink: #f4c65a; --gold-soft: #241f12;
+    --accent: #7cb6ea; --code-bg: #1a2430; --ok: #5cc98a; --warn-bg: #2a2412; --warn-line: #c99a2e;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 14px rgba(0,0,0,.25);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d131a; --surface: #141c25; --ink: #e5eaf0; --muted: #9ba7b4; --line: #26323f;
+  --gold: #f0b93a; --gold-ink: #f4c65a; --gold-soft: #241f12;
+  --accent: #7cb6ea; --code-bg: #1a2430; --ok: #5cc98a; --warn-bg: #2a2412; --warn-line: #c99a2e;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 14px rgba(0,0,0,.25);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+a { color: var(--accent); text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+code, pre, kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+code { font-size: .9em; background: var(--code-bg); padding: .1em .35em; border-radius: 4px; overflow-wrap: anywhere; }
+kbd { font-size: .85em; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 .35em; background: var(--surface); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+.wrap { max-width: 920px; margin: 0 auto; padding: 0 16px; }
+
+/* top bar */
+.topbar { position: sticky; top: 0; z-index: 10; background: var(--bg); background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: saturate(1.4) blur(8px); -webkit-backdrop-filter: saturate(1.4) blur(8px); border-bottom: 1px solid var(--line); }
+.topbar .wrap { display: flex; align-items: center; gap: 12px; height: 52px; }
+.brand { font-weight: 700; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.brand span { color: var(--gold-ink); }
+.nav { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { color: var(--muted); text-decoration: none; font-size: 14px; padding: 6px 8px; border-radius: 6px; white-space: nowrap; }
+.nav a:hover { color: var(--ink); background: var(--code-bg); }
+.theme-btn { flex: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 8px;
+  width: 34px; height: 34px; cursor: pointer; font-size: 16px; line-height: 1; }
+@media (max-width: 760px) { .nav { display: none; } .theme-btn { margin-left: auto; } }
+
+/* masthead */
+.masthead { background: radial-gradient(120% 140% at 85% 0%, #23405e 0%, #0b1a28 55%, #08121c 100%); color: #fff; }
+.masthead .wrap { padding-top: 56px; padding-bottom: 52px; }
+.kicker { margin: 0 0 10px; font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; color: #ffd75e; font-weight: 700; }
+.masthead h1 { margin: 0 0 14px; font-size: clamp(30px, 5.2vw, 46px); line-height: 1.12; letter-spacing: -.01em; }
+.lede { margin: 0 0 26px; max-width: 680px; font-size: 18.5px; color: #dfe7ef; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 9px; font-weight: 650;
+  text-decoration: none; font-size: 15.5px; border: 1px solid transparent; cursor: pointer; }
+.btn-primary { background: #ffcf4d; color: #10202f; }
+.btn-primary:hover { background: #ffd970; }
+.btn-ghost { color: #fff; border-color: rgba(255,255,255,.38); }
+.btn-ghost:hover { background: rgba(255,255,255,.08); }
+.fineprint { margin: 0; font-size: 14px; color: #aebccb; }
+.fineprint code { background: rgba(255,255,255,.1); color: #e8eef4; }
+
+/* sections */
+main section { padding: 44px 0 8px; }
+h2 { font-size: 27px; line-height: 1.25; margin: 0 0 14px; letter-spacing: -.005em; }
+h3 { font-size: 19px; margin: 26px 0 8px; }
+p { margin: 0 0 14px; }
+.sub { color: var(--muted); margin-top: -6px; }
+.step-h { display: flex; align-items: baseline; gap: 12px; }
+.step-n { flex: none; display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  background: var(--gold); color: #10202f; font-weight: 800; font-size: 16px; transform: translateY(-2px); }
+ul.clean, ol.clean { padding-left: 20px; margin: 0 0 14px; }
+ul.clean li, ol.clean li { margin: 4px 0; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; box-shadow: var(--shadow); }
+.grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.card h3, .card h4 { margin: 0 0 6px; font-size: 17px; }
+.card p.path code { overflow-wrap: normal; white-space: nowrap; }
+.card.k-paste { border-top: 4px solid var(--gold); }
+.card.k-view { border-top: 4px solid var(--accent); }
+.card.k-diff { border-top: 4px solid var(--muted); }
+.grid.two { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.card.wide { grid-column: 1 / -1; }
+.files td:first-child code { white-space: nowrap; overflow-wrap: normal; }
+.card p { margin: 0; color: var(--muted); font-size: 15px; }
+.card p + p { margin-top: 8px; }
+
+.note { border-left: 4px solid var(--warn-line); background: var(--warn-bg); padding: 12px 16px; border-radius: 6px; margin: 16px 0; font-size: 15.5px; }
+.note p:last-child { margin-bottom: 0; }
+.note strong:first-child { color: var(--gold-ink); }
+
+/* stats */
+.stats { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin: 18px 0 8px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.stat b { display: block; font-size: 28px; line-height: 1.1; letter-spacing: -.01em; }
+.stat span { display: block; color: var(--muted); font-size: 14px; margin-top: 4px; }
+
+/* flow */
+.flow { display: grid; gap: 10px; grid-template-columns: repeat(5, 1fr); margin: 18px 0; counter-reset: f; }
+.flow div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; font-size: 14px; position: relative; }
+.flow div b { display: block; font-size: 14.5px; margin-bottom: 2px; }
+.flow div span { color: var(--muted); }
+@media (max-width: 760px) { .flow { grid-template-columns: 1fr; } }
+
+/* code blocks */
+.code { position: relative; margin: 10px 0 16px; }
+.code pre { margin: 0; background: var(--code-bg); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px;
+  overflow-x: auto; font-size: 13.5px; line-height: 1.55; white-space: pre; }
+.tree pre { line-height: 1.45; }
+.code.wrapped pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 430px; overflow-y: auto; }
+.copy { position: absolute; top: 8px; right: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  font-family: inherit; font-weight: 600; font-size: 12.5px; line-height: 1; padding: 7px 10px; border-radius: 7px; cursor: pointer; }
+.copy:hover { border-color: var(--gold); }
+.copy.done { color: var(--ok); border-color: var(--ok); }
+.cmt { color: var(--muted); }
+
+/* tables */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; margin: 12px 0 18px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+th { background: var(--code-bg); font-weight: 650; }
+tr:last-child td { border-bottom: none; }
+
+/* form */
+.form { display: grid; gap: 12px 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin: 12px 0 6px; }
+.field label { display: block; font-weight: 650; font-size: 14px; margin-bottom: 4px; }
+.field small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 3px; }
+.field input { width: 100%; font: inherit; font-size: 15px; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); }
+.field input:focus { border-color: var(--gold); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 30%, transparent); }
+.status { font-size: 14px; color: var(--muted); margin: 4px 0 0; min-height: 1.4em; }
+.status.ok { color: var(--ok); }
+
+/* Canvas page preview */
+.preview { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); margin: 16px 0 10px; }
+.preview-bar { display: flex; align-items: center; gap: 6px; padding: 8px 12px; background: var(--code-bg); border-bottom: 1px solid var(--line);
+  font-size: 12.5px; color: var(--muted); }
+.preview-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); display: inline-block; }
+.preview-bar span { margin-left: 6px; }
+.canvas-page { background: #fff; color: #2d3b45; padding: 22px; font-size: 15px; line-height: 1.55; color-scheme: light; }
+.canvas-page h2 { font-size: 26px; }
+.canvas-page h3 { font-size: 18px; color: #2d3b45; }
+.canvas-page p, .canvas-page li { color: #2d3b45; }
+.canvas-page ul { margin: 0 0 12px; }
+.canvas-page summary { color: #2d3b45; }
+@media (max-width: 520px) { .canvas-page { padding: 14px; } .canvas-page > div:first-child { padding: 34px 16px !important; } }
+
+details.faq { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; margin: 8px 0; }
+details.faq summary { cursor: pointer; font-weight: 650; }
+details.faq[open] summary { margin-bottom: 8px; }
+
+footer { margin-top: 56px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+footer .wrap { padding-top: 22px; padding-bottom: 40px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---- v2 additions ---- */
+.topbar .wrap { max-width: 1120px; }
+@media (max-width: 760px) {
+  .topbar .wrap { flex-wrap: wrap; height: auto; padding-top: 8px; padding-bottom: 2px; }
+  .nav { display: flex; order: 3; width: 100%; margin-left: 0; padding-bottom: 6px; }
+  .theme-btn { margin-left: auto; }
+}
+a.card { display: block; text-decoration: none; color: inherit; }
+a.card:hover { border-color: var(--gold); }
+a.card h4 { color: var(--ink); }
+.path-card .flow-line { color: var(--muted); font-size: 14px; margin-top: 8px; }
+.role { display: inline-block; margin: 20px 0 8px; font-size: 12.5px; font-weight: 750; letter-spacing: .08em;
+  text-transform: uppercase; padding: 3px 10px; border-radius: 999px; border: 1px solid; }
+.role.you { color: var(--gold-ink); background: var(--gold-soft); border-color: var(--gold); }
+.role.claude { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); border-color: var(--accent); }
+.role.check { color: var(--muted); background: var(--code-bg); border-color: var(--line); }
+.done-when { border-left: 4px solid var(--ok); background: color-mix(in srgb, var(--ok) 8%, transparent);
+  padding: 10px 14px; border-radius: 6px; margin: 16px 0; }
+.done-when strong:first-child { color: var(--ok); }
+.prompt { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 12px 14px;
+  margin: 12px 0 18px; box-shadow: var(--shadow); }
+.prompt-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: space-between; }
+.prompt-head .status { margin: 0; flex: 1 1 260px; }
+.btn-copy { font-family: inherit; font-weight: 700; font-size: 15px; padding: 10px 18px; border-radius: 9px; border: none;
+  background: #ffcf4d; color: #10202f; cursor: pointer; }
+.btn-copy:hover { background: #ffd970; }
+.btn-copy.done { background: var(--ok); color: #fff; }
+.prompt details summary { cursor: pointer; color: var(--muted); font-size: 14px; margin-top: 10px; }
+.prompt .code { margin: 8px 0 0; }
+details.more { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; margin: 12px 0; }
+details.more > summary { cursor: pointer; font-weight: 650; }
+details.more[open] > summary { margin-bottom: 10px; }
+dl.glossary { margin: 0; display: grid; grid-template-columns: minmax(120px, max-content) 1fr; gap: 6px 16px; }
+dl.glossary dt { font-weight: 650; }
+dl.glossary dd { margin: 0; color: var(--muted); }
+@media (max-width: 520px) { dl.glossary { grid-template-columns: 1fr; } dl.glossary dd { margin-bottom: 6px; } }
+table.who td { width: 50%; }
+.table-wrap td:first-child code { overflow-wrap: normal; }
+.keys td:first-child, .trouble td:first-child { min-width: 190px; }
+.keys td:first-child code { white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">Course Modernisation Toolkit <span>1.2</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#start">Start</a>
+      <a href="#ready">Get ready</a>
+      <a href="#setup">Set up</a>
+      <a href="#build">Build</a>
+      <a href="#paste">Paste</a>
+      <a href="#equations">Equations</a>
+      <a href="#files">Files</a>
+      <a href="#how">How it works</a>
+      <a href="#reference">Reference</a>
+    </nav>
+    <button class="theme-btn" id="theme" type="button" aria-label="Switch light or dark theme" title="Switch theme">&#9680;</button>
+  </div>
+</header>
+
+<div class="masthead" id="top">
+  <div class="wrap">
+    <p class="kicker">Version 1.2 &middot; 1 December 2026</p>
+    <h1>Course Modernisation Toolkit</h1>
+    <p class="lede">Bring a Swinburne Canvas course up to date, page by page, with an AI coding assistant. Every original word
+      stays, every new fact is checked against a real source and cited, and you get paste-ready HTML to drop
+      straight back into Canvas.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://github.com/gkacprzak/course-modernisation-toolkit/archive/refs/tags/v1.2.zip">&#8595; Download version 1.2 (.zip)</a>
+      <a class="btn btn-ghost" href="#start">How to use it</a>
+    </div>
+    <p class="fineprint">For Swinburne courses. You need a Mac (Windows is untested) with Python 3.9 or newer, and Claude Code. The toolkit never
+      changes Canvas: it writes files, and you paste them in yourself.</p>
+  </div>
+</div>
+
+<main class="wrap">
+
+<!-- ================================================================== START HERE -->
+<section id="start" aria-labelledby="start-h">
+  <h2 id="start-h">Start here</h2>
+  <p>You work through your course one <strong>module</strong> at a time, where a module is one fortnight (for example
+    Weeks 5 &amp; 6). Claude Code checks each page's facts, finds images and drafts the changes. The toolkit turns them into
+    a finished page for you to paste into Canvas, with a preview and a "what changed" view to check first.</p>
+  <div class="grid two">
+    <a class="card path-card" href="#ready"><h4>Update whole pages &rarr;</h4>
+      <p>Modernise the course page by page.</p>
+      <p class="flow-line">0 Get ready &rarr; 1 Set up &rarr; 2 Build a module &rarr; 3 Paste back; then repeat 2 and 3 for
+        each fortnight.</p></a>
+    <a class="card path-card" href="#equations"><h4>Only fix equation images &rarr;</h4>
+      <p>Replace broken pictures of equations by hand, with no project to set up.</p>
+      <p class="flow-line">Equations only</p></a>
+  </div>
+
+  <h3>Who does what</h3>
+  <div class="table-wrap"><table class="who">
+    <thead><tr><th>You</th><th>Claude Code</th></tr></thead>
+    <tbody><tr>
+      <td><ul class="clean">
+        <li>export the course from Canvas;</li>
+        <li>paste each page's current HTML into a file;</li>
+        <li>read what changed, and say in plain words what to change;</li>
+        <li>paste the finished page into Canvas.</li></ul></td>
+      <td><ul class="clean">
+        <li>checks every dated fact against a real source;</li>
+        <li>finds licence-cleared images;</li>
+        <li>writes and builds the changes;</li>
+        <li>runs the checks, and stops for you after each page.</li></ul></td>
+    </tr></tbody>
+  </table></div>
+
+  <details class="more"><summary>What a finished page gets, with an example</summary>
+  <p>Old facts are corrected inside the existing sentences, so the page reads as a current text that was always
+    up to date. Nothing is flagged as "new" or "updated", and the original content and section order stay.
+    On top of that, each content page gets:</p>
+  <ul class="clean">
+    <li>a <strong>hero banner</strong> with a public-domain or Creative Commons image;</li>
+    <li>a <strong>"What you'll be able to do"</strong> box with three or four outcomes;</li>
+    <li><strong>three self-check questions</strong> on the page's core ideas, with hidden answers;</li>
+    <li><strong>footnotes and a References list</strong>, each DOI checked against Crossref;</li>
+    <li>new or swapped <strong>figures</strong> with real alt text and credits, all centred and rounded the same way;</li>
+    <li>pictures of <strong>equations</strong> rebuilt as Canvas equations from LaTeX (centred when they stand on their own
+      line), and pictures of single symbols typed as text. Each equation is checked by Canvas's renderer, and every equation and
+      symbol by two independent reviewers;</li>
+    <li>no em or en dashes (the engine converts any that are left), and British/Australian spelling (converted
+      automatically when the spec sets <code>uk_spelling</code>).</li>
+  </ul>
+  <p>Overview and reflection pages get light-touch fixes only.</p>
+
+  <div class="preview" aria-label="Example of a built page">
+    <div class="preview-bar"><i></i><i></i><i></i><span>Example output, rendered as Canvas shows it (the toolkit's own test page)</span></div>
+    <div class="canvas-page">
+<div style="background-color: #0b1a28; background-image: linear-gradient(rgba(8,18,30,0.42), rgba(8,18,30,0.72)), url('https://upload.wikimedia.org/wikipedia/commons/2/2b/Jupiter_and_its_shrunken_Great_Red_Spot.jpg'); background-size: cover; background-position: center 40%; border-radius: 10px; padding: 46px 26px; color: #ffffff; text-align: center;">
+<p style="margin: 0 0 6px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #ffd75e; font-weight: 700;">Weeks 3 &amp; 4 &middot; Giant planets</p>
+<h2 style="color: #ffffff; margin: 0 0 8px; border: none;">Jupiter</h2>
+<p style="margin: 0 auto; max-width: 560px; color: #e8eef4;">The largest planet holds more than twice the mass of all the others combined.</p>
+</div>
+<p style="font-size: 11px; color: #8a94a3; text-align: right; margin: 3px 0 0;">Jupiter from Hubble. Credit: NASA, ESA, A. Simon (public domain).</p>
+<p>In this section we will:</p>
+<ul>
+<li>explore the largest planet in the Solar System</li>
+<li>learn why its colours change</li>
+</ul>
+<div style="border-left: 4px solid #e6a817; background: #fbf7ec; padding: 2px 18px 10px; margin: 18px 0; border-radius: 6px;">
+<h3 style="margin-top: 14px;">What you&rsquo;ll be able to do</h3>
+<ul>
+<li>Describe Jupiter's size, mass and rotation.</li>
+<li>Explain what the Great Red Spot is and how it is changing.</li>
+<li>Summarise what the Juno mission has revealed.</li>
+<li>Compare the four large moons of Jupiter.</li>
+</ul>
+</div>
+<p style="color:#8a94a3; text-align:center; margin: 18px 0;">&middot; &middot; &middot; the page's own content, with dated facts corrected in place &middot; &middot; &middot;</p>
+<h2>Check your understanding</h2>
+<details style="border: 1px solid #ddd; border-radius: 6px; padding: 8px 14px; margin: 10px 0;">
+<summary style="cursor: pointer;"><strong>1. Why does Jupiter's colour vary from band to band?</strong></summary>
+<p>Different cloud layers and chemical compounds sit at different depths and temperatures.</p>
+</details>
+<details style="border: 1px solid #ddd; border-radius: 6px; padding: 8px 14px; margin: 10px 0;">
+<summary style="cursor: pointer;"><strong>2. Is the Great Red Spot growing or shrinking?</strong></summary>
+<p>Shrinking: its width has fallen steadily over the past century.</p>
+</details>
+<details style="border: 1px solid #ddd; border-radius: 6px; padding: 8px 14px; margin: 10px 0;">
+<summary style="cursor: pointer;"><strong>3. Which planet has the most known moons?</strong></summary>
+<p>Saturn, with Jupiter second.</p>
+</details>
+    </div>
+  </div>
+  </details>
+  <details class="more"><summary>Words used on this page</summary>
+    <dl class="glossary">
+      <dt>Module</dt><dd>One fortnight of your course (e.g. Weeks 5 &amp; 6): a Canvas module of its own, or the pages under a heading inside a larger one.</dd>
+      <dt>Course export</dt><dd>An offline copy of your course, downloaded from Canvas (step 0). The toolkit only reads it.</dd>
+      <dt>Current HTML</dt><dd>A page's HTML as it is in Canvas now, copied from Canvas's HTML editor (<code>&lt;/&gt;</code>). Also called "live HTML".</dd>
+      <dt>Paste folder</dt><dd>Where you paste each page's current HTML: <code>_live-html/</code> in your project folder.</dd>
+      <dt>Page to paste</dt><dd>The finished page (<code>…--FULL-PAGE.html</code>): the only file you paste into Canvas.</dd>
+      <dt>Preview</dt><dd>A browser preview of the finished page, built from the course export so it shows your course's own images (<code>…--MIDDLE-GROUND.html</code>). For looking at only.</dd>
+      <dt>What-changed view</dt><dd>Every change marked up (<code>…--CHANGES.html</code>), for reviewing.</dd>
+      <dt>Gate</dt><dd>The final automatic check (<code>gate.py</code>). It must pass before you paste.</dd>
+      <dt>Prompt</dt><dd>A block of text you paste into Claude Code to start a step. This page fills in the blanks for you.</dd>
+      <dt>Hero</dt><dd>The banner with an image and the page title at the top of a page.</dd>
+      <dt>Light-touch page</dt><dd>An overview or reflection page: small fixes only, no hero, box or self-checks.</dd>
+      <dt>Full path</dt><dd>A folder's address from the top of your Mac (e.g. <code>/Users/you/Documents/…</code>). In Finder, select the folder and press Option-Command-C to copy it.</dd>
+    </dl>
+  </details>
+</section>
+
+<!-- ================================================================== 0 GET READY -->
+<section id="ready" aria-labelledby="ready-h">
+  <h2 id="ready-h" class="step-h"><span class="step-n" aria-hidden="true">0</span>Get ready</h2>
+  <p class="sub">Once per course. Tested on macOS; Windows is untested.</p>
+
+  <span class="role you">You do</span>
+  <h3>A. Install and check the toolkit</h3>
+  <ol class="clean">
+    <li>Install <a href="https://claude.com/claude-code">Claude Code</a> and sign in, if you haven't already.</li>
+    <li>Download the <a href="https://github.com/gkacprzak/course-modernisation-toolkit/archive/refs/tags/v1.2.zip">version 1.2 ZIP</a> and unzip it. Move the folder
+      somewhere permanent, such as Documents. Use <strong>one copy per course</strong>, because each course's settings are
+      saved inside it.</li>
+    <li>Open Terminal (Applications &rarr; Utilities &rarr; Terminal). Type <code>cd</code> and a space, drag the toolkit
+      folder onto the Terminal window, and press Return. Then run the tests:</li>
+  </ol>
+  <div class="code"><pre>python3 -m unittest discover -s tests</pre></div>
+  <p>This check doesn't use your course: the tests run on sample pages that come with the toolkit, so you can do it
+    before you have the export. It just confirms the toolkit works on your Mac. If macOS offers to install the command
+    line developer tools, click Install, then run the command again.</p>
+  <p>If you'll use TextEdit for HTML files, set it up once: TextEdit &rarr; Settings (Preferences on older macOS) &rarr;
+    Open and Save &rarr; tick "Display HTML files as HTML code".</p>
+  <p class="done-when"><strong>Done when</strong> you see <code>Ran 198 tests</code> and <code>OK</code>.</p>
+
+  <h3>B. Get your course export</h3>
+  <ol class="clean">
+    <li>In Canvas, open the course's <strong>Modules</strong> page and click <strong>Export Course Content</strong>.
+      Canvas builds a ZIP and downloads it.</li>
+    <li>Unzip it. The folder you want holds <code>index.html</code> and a <code>viewer/</code> folder, which contains
+      <code>course-data.js</code> and <code>files/</code>. The toolkit only reads it.</li>
+  </ol>
+  <div class="note">
+    <p><strong>Use the Modules export, not Settings.</strong> <em>Settings &rarr; Export Course Content</em> gives an
+      <code>.imscc</code> (Common Cartridge) file, which has no <code>viewer/course-data.js</code> for the toolkit to read.
+      If the Modules page has no export button, tick <em>"Allow course content to be downloaded and viewed offline"</em> in
+      the course Settings, or ask your Canvas administrator to enable offline export.</p>
+  </div>
+
+  <h3>C. Note three more things</h3>
+  <ul class="clean">
+    <li><strong>The course id:</strong> the number after <code>/courses/</code> in the address bar when the course is open.
+      For example, <code>https://swinburne.instructure.com/courses/12345</code> has the id <code>12345</code>. Don't trust
+      the ids inside the export; imported pages can carry another course's id.</li>
+    <li><strong>Edit access</strong> to the course in Canvas, to copy each page's HTML and paste the new version back.</li>
+    <li><strong>A new, empty project folder,</strong> such as <code>Documents/my-course-update</code>. Everything the
+      toolkit makes goes there.</li>
+  </ul>
+  <p class="done-when"><strong>Done when</strong> you have the export folder, the course id, edit access to the course
+    and an empty project folder.</p>
+</section>
+
+<!-- ================================================================== 1 SET UP -->
+<section id="setup" aria-labelledby="setup-h">
+  <h2 id="setup-h" class="step-h"><span class="step-n" aria-hidden="true">1</span>Set up the course</h2>
+  <p class="sub">Once per course.</p>
+
+  <span class="role you">You do</span>
+  <ol class="clean">
+    <li>In Terminal, go to the toolkit folder (<code>cd</code>, a space, then drag the folder) and type <code>claude</code>
+      to start Claude Code.</li>
+    <li>Fill in the boxes below, click <strong>Copy prompt</strong>, paste it into Claude Code and press Return. A long
+      paste shows as <code>[Pasted text …]</code>; that's normal.</li>
+  </ol>
+  <div class="form" id="form0">
+    <div class="field"><label for="p0-course">Course name / code</label>
+      <input id="p0-course" data-key="course" placeholder="ABC10001 Introduction to Astronomy" autocomplete="off"></div>
+    <div class="field"><label for="p0-year">Modernise to year</label>
+      <input id="p0-year" data-key="year" inputmode="numeric" placeholder="2026" autocomplete="off"></div>
+    <div class="field"><label for="p0-id">Live Canvas course id</label>
+      <input id="p0-id" data-key="cid" inputmode="numeric" placeholder="12345" autocomplete="off">
+      <small>The number after /courses/ in the address bar.</small></div>
+    <div class="field"><label for="p0-export">Export folder (absolute path)</label>
+      <input id="p0-export" data-key="export" placeholder="/Users/me/Exports/My-Course-2026-…" autocomplete="off" spellcheck="false">
+      <small>The unzipped folder that holds <code>viewer/</code>. To copy its full path, select it in Finder and press Option-Command-C.</small></div>
+    <div class="field"><label for="p0-project">Project folder (absolute path)</label>
+      <input id="p0-project" data-key="project" placeholder="/Users/me/my-course-update" autocomplete="off" spellcheck="false">
+      <small>A new, empty folder (copy its path the same way).</small></div>
+  </div>
+  <div class="prompt">
+    <div class="prompt-head"><p class="status" id="status0" aria-live="polite"></p>
+      <button class="btn-copy" type="button" data-target="out0">Copy prompt</button></div>
+    <details class="prompt-text"><summary>Show the prompt (you don't need to read it)</summary>
+      <div class="code wrapped in-prompt"><pre id="out0"></pre></div></details>
+  </div>
+
+  <span class="role claude">Claude does</span>
+  <p>It reads the export and proposes how your pages group into modules, one per fortnight. It fills in the toolkit's
+    settings (the Canvas address is already Swinburne's), creates the project folders and runs the tests. Then it makes an empty file for each page in the paste folder, with a
+    <code>_PASTE-HERE.md</code> list of which file is which Canvas page, and a <code>RESUME.md</code> journal, and stops
+    with a short action plan. Claude Code may ask your permission before it runs a command or writes a
+    file; allow it for the toolkit and project folders. It may also ask to read the export folder and, during the build,
+    to look things up on the web. The first time, it asks whether you trust the folder, and macOS may ask whether Terminal
+    can open Documents or Downloads.</p>
+
+  <span class="role check">You check</span>
+  <p>Read the module plan and the action plan: is each fortnight right? Answer anything Claude asks, and reply in plain
+    words to change the plan, or say it looks good.</p>
+  <p class="done-when"><strong>Done when</strong> you've agreed the module plan and Claude has stopped for your sign-off.</p>
+</section>
+
+<!-- ================================================================== 2 BUILD -->
+<section id="build" aria-labelledby="build-h">
+  <h2 id="build-h" class="step-h"><span class="step-n" aria-hidden="true">2</span>Build a module</h2>
+  <p class="sub">Once per fortnight, one module at a time.</p>
+
+  <span class="role you">You do</span>
+  <h3>2a. Paste the fortnight's current HTML</h3>
+  <p>Setup left an empty file in the paste folder for every page; each is named the way <code>extract_pages.py</code>
+    names that page from its Canvas title (e.g. "Weeks 5&amp;6 - Overview" becomes <code>weeks-5-6-overview.html</code>).
+    Do this for the fortnight you're about to build:</p>
+  <div class="code tree"><pre>my-course-update/                  <span class="cmt">your project folder</span>
+├── _live-html/
+│   ├── module-1/
+│   │   ├── _PASTE-HERE.md         <span class="cmt">which file is which Canvas page</span>
+│   │   ├── first-page.html        <span class="cmt">empty: paste that page's live HTML here</span>
+│   │   └── second-page.html
+│   └── module-2/ …
+├── _work/                         <span class="cmt">the toolkit's working files</span>
+└── Module-1-…/full-page/          <span class="cmt">the pages to paste appear here</span></pre></div>
+  <ol class="clean">
+    <li>In Canvas, open the page, click <strong>Edit</strong>, then the <strong><code>&lt;/&gt;</code></strong> (HTML editor)
+      button. Click inside the HTML box, select all and copy, then click <strong>Cancel</strong> (not Save).</li>
+    <li>Open the matching empty file in a <strong>plain-text editor</strong>: right-click it, choose Open With, and pick VS Code, or TextEdit with the setting from step 0. Don't double-click it: an <code>.html</code> file opens
+      in your web browser.</li>
+    <li>Paste, and save.</li>
+  </ol>
+  <p><code>_PASTE-HERE.md</code> marks overview pages as optional. Don't edit these pages in Canvas until you paste the new
+    versions back (step 3), because pasting replaces them. To see what's still missing, ask Claude "which pages are still waiting?". If a page has no file, ask Claude to create it.</p>
+  <p class="sub">Why: the page to paste is built from the current HTML, not the export, because imported pages are often
+    re-hosted under different Canvas file ids, and a page built from the export can show students broken images.</p>
+
+  <h3>2b. Start the build</h3>
+  <p>Fill in the module, click <strong>Copy prompt</strong>, and paste it into Claude Code:</p>
+  <div class="form" id="form1">
+    <div class="field"><label for="p1-name">Module name</label>
+      <input id="p1-name" data-key="mname" placeholder="Weeks 5 &amp; 6" autocomplete="off">
+      <small>The fortnight agreed at setup.</small></div>
+    <div class="field"><label for="p1-n">Module number</label>
+      <input id="p1-n" data-key="mnum" inputmode="numeric" placeholder="3" autocomplete="off">
+      <small>The number Claude gave this fortnight in the setup plan.</small></div>
+    <div class="field"><label for="p1-slug">Folder name (optional)</label>
+      <input id="p1-slug" data-key="mslug" placeholder="module-3" autocomplete="off" spellcheck="false">
+      <small>The paste folder you used. Leave empty for <code>module-&lt;number&gt;</code>.</small></div>
+  </div>
+  <div class="prompt">
+    <div class="prompt-head"><p class="status" id="status1" aria-live="polite"></p>
+      <button class="btn-copy" type="button" data-target="out1">Copy prompt</button></div>
+    <details class="prompt-text"><summary>Show the prompt (you don't need to read it)</summary>
+      <div class="code wrapped in-prompt"><pre id="out1"></pre></div></details>
+  </div>
+
+  <span class="role claude">Claude does</span>
+  <p>First it pulls the fortnight's pages out of the course export. Then, for each page, it:</p>
+  <ol class="clean">
+    <li>checks the pasted HTML carries only your course id;</li>
+    <li>has research agents check each dated fact against a primary source (every DOI checked with Crossref), and image
+      agents find licence-cleared figures;</li>
+    <li>drafts replacements for any pictures of equations;</li>
+    <li>writes the page's change files and builds the page to paste, the preview and the what-changed view;</li>
+    <li>runs the checks, tells you "page X done; N of M left", and asks whether to go on.</li>
+  </ol>
+
+  <span class="role check">You check, after each page</span>
+  <p>Open the page's <strong>what-changed view</strong> (<code>changes-highlighted/&lt;page&gt;--CHANGES.html</code> in
+    the module's folder; double-clicking opens it in your browser) and read each change. Tell Claude in plain words
+    anything to change: it edits its files and rebuilds, so you never edit the HTML or JSON yourself. Reply "next page" to
+    go on.</p>
+
+  <span class="role claude">At the end of the module</span>
+  <p>Claude runs the review (<a href="https://github.com/gkacprzak/course-modernisation-toolkit/blob/v1.2/prompts/2-verification-review.md">prompt 2</a>): independent agents
+    check each page, the references, facts across pages, images and links, and two equation checkers review any equations.
+    It fixes what they find, records the equation sign-off, writes <code>CHANGES.md</code> and the image credits, and stops
+    for your sign-off. For a final check before you sign off (recommended), tell Claude: "Run prompts/3-final-validation.md on this
+    module".</p>
+  <p class="done-when"><strong>Done when</strong> Claude reports the module done with the gate passing, and you've signed
+    off.</p>
+
+  <details class="more"><summary>Pausing and resuming</summary>
+    <p>A module can take longer than one session. The cleanest place to stop is when Claude asks whether to go on
+      after a page: reply "pause". Esc interrupts Claude at any time, and <code>/exit</code> quits Claude Code. To carry on
+      later, start Claude Code in the
+      toolkit folder again and paste the resume prompt: it reads where things stand from the files (<code>progress.py</code>
+      and <code>RESUME.md</code>) and asks before continuing.</p>
+  <div class="prompt">
+    <div class="prompt-head"><p class="status">The resume prompt has no blanks.</p>
+      <button class="btn-copy" type="button" data-target="outR">Copy prompt</button></div>
+    <details class="prompt-text"><summary>Show the resume prompt</summary>
+      <div class="code wrapped in-prompt"><pre id="outR"></pre></div></details>
+  </div>
+  </details>
+  <details class="more"><summary>Commands Claude runs (you don't type these)</summary>
+    <p><code>python3 scripts/extract_pages.py "&lt;Canvas module or heading&gt;" _work/&lt;slug&gt;</code> pulls the
+      fortnight's pages; only that fortnight's pages may be in <code>_work/&lt;slug&gt;/</code>. For a heading, it says where
+      the pages stop (at the next heading at its level, or the end of the module): check that is where the fortnight
+      really ends. Then, per page:</p>
+  <div class="code nocopy"><pre>python3 scripts/build_page.py &lt;mod&gt; &lt;key&gt;           <span class="cmt"># preview</span>
+python3 scripts/build_page.py &lt;mod&gt; &lt;key&gt; fullpage  <span class="cmt"># page to paste</span>
+python3 scripts/attach_refs.py &lt;mod&gt; &lt;key&gt;          <span class="cmt"># footnotes + References list</span>
+python3 scripts/build_redline.py &lt;mod&gt; &lt;key&gt;        <span class="cmt"># what-changed view</span>
+python3 scripts/gate.py &lt;mod&gt;                       <span class="cmt"># mechanical checks, run last</span></pre></div>
+    <p>If the module has equations:</p>
+  <div class="code nocopy"><pre>python3 scripts/equations.py verify &lt;mod&gt;                <span class="cmt"># Canvas draws each equation</span>
+python3 scripts/equations.py review &lt;mod&gt;                <span class="cmt"># checkers' worksheet + equations sheet</span>
+python3 scripts/equations.py approve &lt;mod&gt; --by "&lt;who&gt;"  <span class="cmt"># after the checkers: record their sign-off</span></pre></div>
+  <p>On a page with equations, the gate fails with <code>equation not reviewed</code> until the module's checkers have
+    signed off. So prompt 1 runs the per-page gate and <code>progress.py</code> with
+    <code>--allow-unreviewed-equations</code> until then, and the gate once more without it after <code>approve</code>.
+    Never ship with that flag.</p>
+  <p>Any build that can't place an edit exactly once, or that would drop a link, superscript, subscript or image,
+    <strong>writes nothing and exits non-zero</strong>. (Lost bold or italic is reported in a note instead.) The fix always
+    goes into the JSON, and Claude rebuilds; the built HTML is never edited by hand. After each page, Claude reports where
+    things stand and <strong>asks before starting the next one</strong>.</p>
+  </details>
+</section>
+
+<!-- ================================================================== 3 PASTE -->
+<section id="paste" aria-labelledby="paste-h">
+  <h2 id="paste-h" class="step-h"><span class="step-n" aria-hidden="true">3</span>Paste back into Canvas</h2>
+  <p class="sub">For each page in the module's <code>full-page/</code> folder. Overview pages aren't built, so they have
+    none.</p>
+
+  <span class="role you">You do</span>
+  <ol class="clean">
+    <li>Find the <strong>page to paste</strong>: <code>Module-N-…/full-page/&lt;page&gt;--FULL-PAGE.html</code> in your
+      project folder (see <a href="#files">Where your files are</a>).</li>
+    <li>Copy its HTML. The easiest way is to ask Claude: "Put the &lt;page&gt; page to paste on my clipboard". Or open it in VS Code, or TextEdit with the setting from step 0, and copy everything.</li>
+    <li>If Claude told you the page has a <code>REPLACE_AFTER_UPLOAD</code> placeholder (a copyright image), first upload
+      that image from the module's <code>new-images/</code> folder to Canvas Files.</li>
+    <li>In Canvas, open the page &rarr; <strong>Edit</strong> &rarr; <code>&lt;/&gt;</code> &rarr; click inside the box &rarr;
+      select all &rarr; paste. Replace each <code>REPLACE_AFTER_UPLOAD</code> with the uploaded file's address (the alt text
+      and caption beside each tell them apart), then <strong>Save</strong>.</li>
+  </ol>
+  <span class="role check">You check</span>
+  <p>Look at the page in <strong>Student View</strong>: images load, equations display, and each footnote number opens its source and matches an entry in the References list. Building from current HTML hasn't yet been tried on a real page, so check the first ones
+    carefully. To undo, open the page's <strong>&#8942;</strong> menu &rarr; <strong>View Page History</strong> and restore
+    the earlier version.</p>
+  <p class="done-when"><strong>Done when</strong> every page in the module's <code>full-page/</code> folder is pasted and looks right in Student View. Then
+    go back to <a href="#build">step 2</a> for the next fortnight.</p>
+</section>
+
+<!-- ================================================================== EQUATIONS ONLY -->
+<section id="equations" aria-labelledby="eq-h">
+  <h2 id="eq-h">Equations only: fix a course's equation images by hand</h2>
+  <p>If a course only needs its equations fixed (its pictures of equations no longer load, say), you don't need a project,
+    current HTML or specs: this works from the course export alone. Claude drafts a <strong>fix sheet</strong>, has two
+    agents check every equation, and you then fix each one in Canvas by hand. Only the equations, and any sentences you
+    agree to, change. Nothing is pasted over a whole page.</p>
+
+  <span class="role you">You do</span>
+  <ol class="clean">
+    <li>Do <a href="#ready">step 0</a>: download and test the toolkit, and get the course export.</li>
+    <li>In Terminal, go to the toolkit folder and start Claude Code (<code>claude</code>). There's nothing to set up:
+      equations are drawn and checked on Swinburne's Canvas, the default.</li>
+    <li>Fill in the boxes, click <strong>Copy prompt</strong>, and paste it into Claude Code.</li>
+  </ol>
+  <div class="form" id="form4">
+    <div class="field"><label for="p4-course">Course code and name</label>
+      <input id="p4-course" data-key="fcourse" placeholder="ABC10001 Introduction to Astronomy" autocomplete="off"></div>
+    <div class="field"><label for="p4-export">Export folder (absolute path)</label>
+      <input id="p4-export" data-key="fexport" placeholder="/Users/me/Exports/My-Course-2026-…" autocomplete="off" spellcheck="false">
+      <small>The unzipped folder that holds <code>viewer/</code>. To copy its full path, select it in Finder and press Option-Command-C.</small></div>
+    <div class="field"><label for="p4-out">Output folder (absolute path)</label>
+      <input id="p4-out" data-key="fout" placeholder="/Users/me/my-course-equations" autocomplete="off" spellcheck="false">
+      <small>Where the sheet and its files go.</small></div>
+  </div>
+  <div class="prompt">
+    <div class="prompt-head"><p class="status" id="status4" aria-live="polite"></p>
+      <button class="btn-copy" type="button" data-target="out4">Copy prompt</button></div>
+    <details class="prompt-text"><summary>Show the prompt (you don't need to read it)</summary>
+      <div class="code wrapped in-prompt"><pre id="out4"></pre></div></details>
+  </div>
+
+  <span class="role claude">Claude does</span>
+  <p>It drafts the fix sheet, has Canvas draw every equation, runs the two equation checkers, and asks you about anything
+    that changes what is taught. When it's finished, it gives you the fix sheet.</p>
+  <details class="more"><summary>What Claude does, step by step</summary>
+  <ol class="clean">
+    <li>Runs <code>equations.py fixsheet</code>, which drafts the sheet and a <code>decisions.json</code> holding every
+      decision, read from the old alt text.</li>
+    <li>Resolves each card marked <strong>Needs you</strong> in <code>decisions.json</code>: an alt the old site cut off
+      (it reads the equation from the named picture file), a suggested repair to confirm, or a picture that isn't really
+      an equation.</li>
+    <li>Fixes the LaTeX wherever an automatic check is right.</li>
+    <li>Gives the worksheet to two independent equation checkers, then re-checks every disagreement itself and records
+      each verdict.</li>
+    <li>Asks <strong>you</strong> about anything that changes what is taught, such as a wrong value or a sentence next to
+      an equation.</li>
+    <li>Reruns the sheet until it exits 0 (nothing needs you, every equation is verified and renders, every sentence edit
+      is usable) and its summary shows no card without a verdict and none still FIX or DECIDE. Then it hands you the sheet.</li>
+  </ol>
+
+  </details>
+
+  <h3>Using the fix sheet</h3>
+  <p>The sheet is <code>index.html</code> in the output folder. Each card shows the old picture beside what Canvas will
+    draw, <strong>Copy LaTeX</strong> and <strong>Copy HTML</strong> buttons, the automatic checks, the checkers' verdict,
+    any sentence edit, and a tick-box your browser remembers. A picture that still displays is optional unless what its
+    equation says changes. In Canvas, open the page and click <strong>Edit</strong>, then:</p>
+  <div class="grid">
+    <div class="card"><h4>Symbols: type them</h4>
+      <p>Click the broken picture, press <strong>Delete</strong> and type the character the card shows. Some are only 1
+        to 3 px wide: put the cursor just after one and press <strong>Backspace</strong>, or use the HTML editor.</p></div>
+    <div class="card"><h4>Equations, method A: the equation editor</h4>
+      <p>Click the picture and press <strong>Delete</strong>. Open <strong>Insert Math Equation</strong> (&radic;x on the
+        toolbar), turn on <strong>Directly Edit LaTeX</strong>, paste from Copy LaTeX and click <strong>Insert
+        Equation</strong>. If the card says the equation stands on its own line, choose <strong>Align Center</strong>.</p></div>
+    <div class="card"><h4>Equations, method B: the HTML editor</h4>
+      <p>Click <strong>&lt;/&gt;</strong>, search for the picture's code shown on the card, select its whole
+        <code>&lt;img &hellip;&gt;</code> tag and paste Copy HTML over it. For an equation on its own line, Copy HTML is
+        the whole line, centred, so replace that line.</p></div>
+  </div>
+  <p style="margin-top:14px">Then <strong>Save</strong>, and tick the card off.</p>
+
+
+  <h3>Check a page after fixing it (optional)</h3>
+  <p>Open the fixed page in Canvas, click <strong>Edit</strong>, then <code>&lt;/&gt;</code>, select all and copy. Paste it
+    into a plain-text file (in TextEdit, choose Format &rarr; Make Plain Text first) and save it as
+    <code>&lt;page&gt;.html</code> in a folder <code>pasted</code> that you create in the output folder (the sheet names each
+    file). Then run:</p>
+  <div class="code"><pre>python3 scripts/equations.py check-pasted &lt;output folder&gt;</pre></div>
+  <p>It reports any old picture still there (an optional one may stay), any equation missing or inconsistent, any typed
+    symbol missing from its sentence, and any sentence edit not made. The sheet then shows the result on each page.</p>
+
+  <details class="more"><summary>The output folder</summary>
+  <div class="code tree"><pre>my-course-equations/                <span class="cmt">the output folder you named</span>
+├── index.html                      <span class="cmt">★ the fix sheet: open it in your browser</span>
+├── pages/
+│   └── first-page/
+│       ├── today.html              <span class="cmt">the page as in the export</span>
+│       ├── after.html              <span class="cmt">the page once fixed</span>
+│       └── changes.html            <span class="cmt">the changes, marked up</span>
+├── worksheet.md                    <span class="cmt">for the two equation checkers</span>
+├── decisions.json                  <span class="cmt">every decision; edit this, never the HTML</span>
+├── _work/equations_verified.json   <span class="cmt">which equations Canvas has drawn</span>
+├── pasted/                         <span class="cmt">you create this for the optional check</span>
+│   └── first-page.html             <span class="cmt">a fixed page copied back out of Canvas</span>
+└── pasted-check.json               <span class="cmt">the check's results</span></pre></div>
+  </details>
+</section>
+
+<!-- ================================================================== FILES -->
+<section id="files" aria-labelledby="files-h">
+  <h2 id="files-h">Where your files are</h2>
+  <p>Everything the toolkit makes goes into your project folder; the toolkit itself stays in its own folder. Each build
+    gives three versions of a page, all in that module's folder (<code>&lt;page&gt;</code> is the page's file name, such as
+    <code>jupiter</code>):</p>
+  <div class="grid">
+    <div class="card k-paste"><h4>Page to paste</h4>
+      <p class="path"><code>full-page/</code><br><code>&lt;page&gt;--FULL-PAGE.html</code></p>
+      <p>The revised page, built from the live HTML with its references attached. This is the only one you paste
+        (step 3).</p></div>
+    <div class="card k-view"><h4>Preview</h4>
+      <p class="path"><code>mockups/</code><br><code>&lt;page&gt;--MIDDLE-GROUND.html</code></p>
+      <p>Open it to see the page with the course's own images from the export. For looking only: its image links point
+        at your computer, so never paste it.</p></div>
+    <div class="card k-diff"><h4>What-changed view</h4>
+      <p class="path"><code>changes-highlighted/</code><br><code>&lt;page&gt;--CHANGES.html</code></p>
+      <p>Every change marked up: additions and removals. For reviewing only. A module with equations also gets
+        <code>equations.html</code> here.</p></div>
+  </div>
+  <h3>The project folder</h3>
+  <div class="code tree"><pre>my-course-update/                            <span class="cmt">your project folder</span>
+├── RESUME.md                                <span class="cmt">the running journal, for resuming</span>
+├── _live-html/                              <span class="cmt">what you paste in (step 2a)</span>
+│   └── module-1/
+│       ├── _PASTE-HERE.md                   <span class="cmt">which file is which Canvas page</span>
+│       └── first-page.html                  <span class="cmt">that page's live HTML</span>
+├── _work/                                   <span class="cmt">the toolkit's working files</span>
+│   ├── module-1/
+│   │   ├── first-page.html  (and .txt)      <span class="cmt">the page as extracted from the export</span>
+│   │   ├── build_first-page.json            <span class="cmt">hero and figures</span>
+│   │   ├── refs/first-page.json             <span class="cmt">references</span>
+│   │   └── equations-review.md              <span class="cmt">worksheet for the equation checkers</span>
+│   ├── specs/module-1/first-page.json       <span class="cmt">the page's changes (the spec)</span>
+│   ├── equations_verified.json              <span class="cmt">which equations Canvas has drawn</span>
+│   └── equations_reviewed.json              <span class="cmt">the checkers' sign-off</span>
+└── Module-1-…/                              <span class="cmt">one folder per module (fortnight)</span>
+    ├── full-page/
+    │   └── first-page--FULL-PAGE.html       <span class="cmt">★ paste this into Canvas</span>
+    ├── mockups/
+    │   └── first-page--MIDDLE-GROUND.html   <span class="cmt">preview: open in your browser</span>
+    ├── changes-highlighted/
+    │   ├── first-page--CHANGES.html         <span class="cmt">what changed, marked up</span>
+    │   └── equations.html                   <span class="cmt">every equation in the module</span>
+    ├── new-images/credits.csv               <span class="cmt">image credits (and any local copies)</span>
+    └── CHANGES.md                           <span class="cmt">summary of the module's changes</span></pre></div>
+  <p>You only ever edit the files in <code>_live-html/</code> (by pasting). Claude writes the spec, build and
+    refs files in <code>_work/</code> (the scripts write the rest there), and at the end of each module it writes
+    <code>CHANGES.md</code> and <code>new-images/credits.csv</code>. The pages in <code>full-page/</code>,
+    <code>mockups/</code> and <code>changes-highlighted/</code> are generated: rebuild rather than edit them.</p>
+</section>
+
+<!-- ================================================================== HOW IT WORKS -->
+<section id="how" aria-labelledby="how-h">
+  <h2 id="how-h">How it works</h2>
+  <p>Everything is plain files you can read: a build engine written in Python (standard library only, about 4,800
+    lines), the prompts you give Claude, templates for the files Claude writes, and a test suite.</p>
+
+  <div class="table-wrap"><table class="files">
+    <thead><tr><th>Folder or file</th><th>What it holds</th></tr></thead>
+    <tbody>
+      <tr><td><code>scripts/</code></td><td>The build engine and its command-line tools (below).</td></tr>
+      <tr><td><code>prompts/</code></td><td>Six copy-paste prompts for Claude: <strong>0</strong> set up a course,
+        <strong>1</strong> build a module, <strong>2</strong> multi-agent review, <strong>3</strong> final validation,
+        <strong>4</strong> fix a course's equations by hand, and <strong>R</strong> resume an interrupted run.</td></tr>
+      <tr><td><code>templates/</code></td><td>Copy-and-edit examples of the three files Claude writes for each page, with every
+        field explained; instructions for the paste folder; the resume journal; and <code>features.html</code>, the exact
+        HTML the engine writes.</td></tr>
+      <tr><td><code>tests/</code></td><td>198 tests, including a run of the whole pipeline on two sample pages compared with a
+        reviewed snapshot, and tests of the equation tools on a small sample export.</td></tr>
+      <tr><td><code>README.md</code></td><td>The full method: setup, the per-module recipe, equations, image policy, anchor tips and known pitfalls.</td></tr>
+      <tr><td><code>house-style.md</code></td><td>The editorial rules every page follows.</td></tr>
+      <tr><td><code>CHANGELOG.md</code></td><td>What changed in each version.</td></tr>
+    </tbody>
+  </table></div>
+
+
+  <details class="more"><summary>The scripts, and the files Claude writes for each page</summary>
+  <div class="grid two">
+    <div class="card"><h4>Set up</h4>
+      <p><code>init_structure.py</code> creates every module's folders from your module list.
+        <code>extract_pages.py</code> pulls one fortnight's pages (a Canvas module, or the pages under a heading inside one)
+        out of the export, with a plain-text copy of each.</p></div>
+    <div class="card"><h4>Find images</h4>
+      <p><code>commons_search.py</code> searches Wikimedia Commons and lists each image's address, size and licence.
+        <code>fetch_images.py</code> downloads and shrinks local copies (optional; macOS).</p></div>
+    <div class="card"><h4>Build</h4>
+      <p><code>build_lib.py</code> is the engine the other scripts share. <code>build_page.py</code> writes the preview and
+        the page to paste, <code>attach_refs.py</code> adds the footnotes and References list, and
+        <code>build_redline.py</code> writes the what-changed view.</p></div>
+    <div class="card"><h4>Check</h4>
+      <p><code>gate.py</code> runs the mechanical checks before anything is pasted. <code>progress.py</code> reports which
+        pages are authored, built and gate-clean, read straight from the files on disk.</p></div>
+    <div class="card wide"><h4>Equations</h4>
+      <p><code>equations.py</code> finds every picture of an equation or symbol and drafts what replaces it
+        (<code>sweep</code>), has Canvas draw each equation (<code>verify</code>), writes the checkers' worksheet and the
+        module's equations sheet (<code>review</code>), and records the checkers' sign-off (<code>approve</code>). It also
+        runs the quick-fix mode (<code>fixsheet</code> and <code>check-pasted</code>). <code>equation_sheet.py</code> draws
+        both sheets, and <code>equation_fix.py</code> does the work behind the quick-fix mode.</p></div>
+  </div>
+  <h3>The three files Claude writes for each page</h3>
+  <div class="grid">
+    <div class="card"><h4>spec</h4>
+      <p>The changes: each dated sentence and its corrected version, new paragraphs, any exact-HTML edits, the pictures
+        of equations to convert, three or four objectives and three self-check questions.</p></div>
+    <div class="card"><h4>build</h4>
+      <p>The hero banner (image, title, one-line hook) and the figures to add or swap, each with alt text, caption, credit
+        and whether its licence allows hotlinking.</p></div>
+    <div class="card"><h4>refs</h4>
+      <p>The references: each citation in ApJ style with its DOI, and the phrase on the page where its footnote marker goes.</p></div>
+  </div>
+  <p style="margin-top:14px">They are short JSON files, written with Claude from the research agents' findings.
+    Everything else is generated from them.</p>
+
+  </details>
+  <details class="more"><summary>Safeguards</summary>
+  <p>The engine is built to stop loudly rather than ship a damaged page.</p>
+  <div class="grid">
+    <div class="card"><h4>Exact or not at all</h4>
+      <p>Each correction is located by a matcher that ignores tags, spacing and how characters are encoded, but it must
+        match exactly once. Otherwise the build writes nothing and names the phrase.</p></div>
+    <div class="card"><h4>Markup is protected</h4>
+      <p>A glossary link inside a corrected sentence is carried into the fix. If it can't be, the build stops and prints
+        the link HTML to paste in. An edit that would turn 10<sup>8</sup> into "108", or drop an image such as an
+        equation, is refused, and lost bold or italic is reported.</p></div>
+    <div class="card"><h4>Careful clean-up</h4>
+      <p>Dashes are converted by context: "Hertzsprung&#8209;Russell" stays a compound, "&minus;145 &deg;C" keeps its
+        sign, "0.8 AU to 1.1 AU" reads as a range, and URLs keep working. British spelling leaves names (Goddard Space
+        Flight <em>Center</em>), cited titles, code and URLs alone.</p></div>
+    <div class="card"><h4>A cautious hero</h4>
+      <p>It reports which figure it replaced, keeps the heading's <code>id</code> so in-page links still work, and stops
+        if the live page and the export would place it differently.</p></div>
+    <div class="card"><h4>All-or-nothing references</h4>
+      <p><code>attach_refs.py</code> never writes a page with a missing footnote marker, and a rerun checks that the
+        markers and the list still match the refs file.</p></div>
+    <div class="card"><h4>A review view that matches</h4>
+      <p>The what-changed view is made by the same code as the page and refuses to write if the two differ. Each converted
+        equation is shown inline: the old picture's alt text struck through, the new equation beside it.</p></div>
+    <div class="card"><h4>Equations checked three ways</h4>
+      <p>Canvas's own renderer draws every equation. Automatic checks flag a superscript on the wrong symbol, a number
+        running into its unit and a reaction that doesn't balance. Then two independent agent checkers review each
+        one, and their sign-off is recorded.</p></div>
+    <div class="card"><h4>No guesswork</h4>
+      <p>Only the pictures listed in a page's spec are converted. If the old site cut an equation's alt text off, the
+        toolkit doesn't guess: it names the picture file to read the equation from. Images only shaped like an
+        equation are listed for you to look at, never converted.</p></div>
+    <div class="card"><h4>The gate</h4>
+      <p>Before anything is pasted, it checks dashes, course ids, tag balance, duplicate ids, footnotes against
+        References, alt text, <code>http://</code> images and slide relics. It also refuses a page with an unconverted
+        picture of an equation, or an equation that is inconsistent, unverified, unreviewed or that Canvas can't draw.</p></div>
+  </div>
+
+  </details>
+  <details class="more"><summary>How it was tested</summary>
+  <div class="stats">
+    <div class="stat"><b>198</b><span>tests covering each safeguard, the full pipeline on two sample pages and the equation tools; a few seconds to run</span></div>
+    <div class="stat"><b>50</b><span>pictures of equations and symbols found in two real astronomy units. Both courses were fixed by hand from fix sheets that the quick-fix mode reproduces card for card, and their equations render in Canvas</span></div>
+    <div class="stat"><b>35 pages</b><span>of a real course built end to end, with every preview, page to paste and what-changed view succeeding (placeholder edits, with the export standing in for live HTML)</span></div>
+    <div class="stat"><b>1,945</b><span>edits tried in a stress test, one for each sentence with a glossary link: no link, superscript or subscript lost, and 96 refused, each with a message saying what to do</span></div>
+  </div>
+  <p>Two independent agents checked every equation in both courses, and a third reviewed the toolkit-made sheets three
+    times. A fixed page copied back out of Canvas passed <code>check-pasted</code>, and a deliberately broken copy of it
+    was caught.</p>
+  </details>
+  <h3>Limits</h3>
+  <ul class="clean">
+    <li>Building a full page from <strong>live</strong> Canvas HTML has not yet been tried on a real page.</li>
+    <li>Windows is untested.</li>
+    <li>Both real courses came from the same old website, so other courses may hold their equations differently. The
+      sweep lists anything shaped like an equation for you to look at, and never converts it.</li>
+    <li>The automatic equation checks are aids, not proof; the two-checker review is the safeguard.</li>
+    <li>The 35-page run and the stress test were made with version 1.1, before equations were added.</li>
+  </ul>
+</section>
+
+<!-- ================================================================== REFERENCE -->
+<section id="reference" aria-labelledby="ref-h">
+  <h2 id="ref-h">Reference</h2>
+  <p>Claude usually runs these commands and handles these messages; they're here if you want to understand what it's
+    doing.</p>
+  <h3>Commands</h3>
+  <p class="sub">Run from the folder that holds <code>scripts/</code> (the toolkit). Every script finds your project
+    through <code>BASE</code>; paths you type yourself, such as <code>fixsheet</code>'s <code>--out</code> folder, are read
+    from where you run the command, except <code>extract_pages.py</code>'s output folder, which is taken from the project
+    folder. <code>&lt;mod&gt;</code> is a module's key in <code>MODULES</code>;
+    <code>&lt;key&gt;</code> is a page's slug, the shared filename of its three JSON files.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>python3 scripts/init_structure.py [--dry]</code></td><td>Create every module's folders from <code>MODULES</code>.</td></tr>
+      <tr><td><code>python3 scripts/extract_pages.py "&lt;Canvas module or heading&gt;" _work/&lt;slug&gt;</code></td><td>Pull one fortnight's pages out of the export, as HTML and text: a Canvas module, or the pages under a heading inside one. Names match whole words, ignoring case.</td></tr>
+      <tr><td><code>python3 scripts/commons_search.py "&lt;query&gt;"</code></td><td>Search Wikimedia Commons for licensed images.</td></tr>
+      <tr><td><code>python3 scripts/build_page.py &lt;mod&gt; &lt;key&gt;</code></td><td>Build the preview.</td></tr>
+      <tr><td><code>python3 scripts/build_page.py &lt;mod&gt; &lt;key&gt; fullpage</code></td><td>Build the page to paste, from the current HTML.</td></tr>
+      <tr><td><code>python3 scripts/attach_refs.py &lt;mod&gt; [key]</code></td><td>Add footnote markers and the References list. All or nothing per page; reruns verify.</td></tr>
+      <tr><td><code>python3 scripts/build_redline.py &lt;mod&gt; &lt;key&gt;</code></td><td>Build the what-changed view, using the same code as the build.</td></tr>
+      <tr><td><code>python3 scripts/equations.py sweep &lt;mod&gt; [key]</code></td><td>List the pictures of equations and symbols (and any Canvas equations already there) with the automatic checks, and print the <code>equations</code> list for the spec.</td></tr>
+      <tr><td><code>python3 scripts/equations.py verify &lt;mod&gt; [key] [--refresh]</code></td><td>Ask Canvas's renderer to draw every equation on the built full pages. Results are cached.</td></tr>
+      <tr><td><code>python3 scripts/equations.py review &lt;mod&gt; [key]</code></td><td>Write the equation checkers' worksheet and the module's equations sheet.</td></tr>
+      <tr><td><code>python3 scripts/equations.py approve &lt;mod&gt; [key] --by "&lt;who&gt;" [--notes notes.json]</code></td><td>Record the checkers' sign-off, which the gate requires.</td></tr>
+      <tr><td><code>python3 scripts/equations.py fixsheet &lt;course-data.js&gt; --out &lt;folder&gt; [--host &lt;canvas host&gt;] [--no-verify]</code></td><td>Quick-fix mode: a fix sheet for fixing a whole course's equations by hand. No project needed. <code>--host</code> is only for a Canvas other than Swinburne's.</td></tr>
+      <tr><td><code>python3 scripts/equations.py check-pasted &lt;folder&gt; [file|folder] [--host &lt;canvas host&gt;]</code></td><td>Check pages copied back out of Canvas against the fix sheet.</td></tr>
+      <tr><td><code>python3 scripts/gate.py [&lt;mod&gt;|path] [--cid N] [--allow-digit-endash] [--allow-unverified-equations] [--allow-unreviewed-equations]</code></td><td>Mechanical checks before pasting. Exit code 1 means something blocks shipping. The two equation flags turn those failures into warnings, for offline work and drafts only; never ship with them.</td></tr>
+      <tr><td><code>python3 scripts/progress.py [&lt;mod&gt;] [--json] [--allow-digit-endash] [--allow-unverified-equations] [--allow-unreviewed-equations]</code></td><td>Where things stand, read from disk, and the next unfinished page. The <code>--allow-*</code> flags match the gate's.</td></tr>
+      <tr><td><code>python3 scripts/fetch_images.py &lt;mod&gt;</code></td><td>Optional: download and shrink local image copies (macOS).</td></tr>
+      <tr><td><code>python3 -m unittest discover -s tests</code></td><td>Run the engine's tests.</td></tr>
+    </tbody>
+  </table></div>
+
+
+  <details class="more"><summary>When something stops: what the messages mean</summary>
+  <div class="table-wrap"><table class="trouble">
+    <thead><tr><th>You see</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td><code>!!! UNAPPLIED / AMBIGUOUS:</code> then <code>count=0</code></td>
+        <td>A quote or anchor wasn't found. Copy the phrase from the page's HTML with the tags removed, not from the
+          <code>.txt</code> digest (which adds a space where each tag was).</td></tr>
+      <tr><td><code>count=2</code> or more</td>
+        <td>The phrase appears more than once, often in a figure caption as well. Use a longer phrase found only in the body text.</td></tr>
+      <tr><td class="wrapcode">A refusal ending <code>…the link HTML into the fix (or set drop_links: true)</code></td>
+        <td>The fix would delete a link. Paste the printed link HTML into your fix, or set <code>"drop_links": true</code> if dropping it is intended.</td></tr>
+      <tr><td class="wrapcode">A refusal ending <code>…into the fix as HTML (or set drop_formatting: true)</code></td>
+        <td>The fix would lose a superscript or subscript. Write the <code>&lt;sup&gt;</code>/<code>&lt;sub&gt;</code> into the fix.</td></tr>
+      <tr><td class="wrapcode"><code>!!! … is empty: paste the page's live Canvas HTML into it first</code></td>
+        <td>That page's file in the paste folder is still empty. <code>progress.py</code> marks such pages as awaiting paste.</td></tr>
+      <tr><td class="wrapcode"><code>!!! hero: the live HTML gives "…" but the export … gives "…"</code></td>
+        <td>The top of the live page differs from the export reviewers see. Compare the two; once you're happy,
+          set <code>"hero_mode"</code> in <code>build_&lt;key&gt;.json</code> as the message says.</td></tr>
+      <tr><td class="wrapcode"><code>NOT WRITTEN: N marker(s) could not be placed</code></td>
+        <td>A reference anchor doesn't match the final text, or matches it more than once. Anchors use the text after the build runs, with British
+          spelling (<em>sulphide</em>) and converted dashes (<em>Hertzsprung-Russell</em>, " to " in ranges).</td></tr>
+      <tr><td><code>gate.py</code> exits 1</td>
+        <td>A FAIL blocks shipping: a dash, a stray course id, broken markup, a footnote/References mismatch or references
+          never attached, an alt-text problem, an <code>http://</code> image, an image still pointing into the export, or a
+          slide relic, or an equation problem (below). Fix it in the JSON, rebuild, re-attach the references, and run the
+          gate again.</td></tr>
+      <tr><td class="wrapcode"><code>Refused: … Nothing was written.</code> (<code>extract_pages.py</code>)</td>
+        <td>The name matched no Canvas module or heading, or more than one (the candidates are listed); two pages would
+          share a file name, or a title gives no usable file name; or the output folder already holds pages from a wider
+          extraction. Give a more exact name
+          (the message lists the candidates), move the leftover pages out, or rename one of two same-titled pages in
+          Canvas; otherwise do what the message says, and run it again.</td></tr>
+      <tr><td><code>count=0  OBJECTIVES insert</code></td>
+        <td>The objectives box goes after the page's intro list: a sentence ending "&hellip;we will:" or "&hellip;include:"
+          followed by a list. There is no setting to put it elsewhere, so give the page such a list with a <code>raw</code>
+          edit (they run first), or treat the page as light touch.</td></tr>
+      <tr><td><code>count=0  SELFCHECK insert</code></td>
+        <td>The page has no <code>&lt;h2&gt;Summary&lt;/h2&gt;</code>. Set <code>"selfcheck_before"</code> in the spec to the
+          heading the questions should go before.</td></tr>
+      <tr><td class="wrapcode">A refusal ending <code>…in JSON write every backslash twice (\\frac, \\nu, \\times)</code></td>
+        <td>LaTeX in a JSON file needs each backslash doubled: <code>\\frac</code>, not <code>\frac</code> (in JSON,
+          <code>\f</code> is a form feed).</td></tr>
+      <tr><td class="wrapcode">Gate: <code>bitmap equation … convert it</code> or <code>picture of an equation … convert it</code></td>
+        <td>A picture of an equation is still on the page. Add an <code>equations</code> entry for it to the page's spec;
+          <code>equations.py sweep</code> drafts it.</td></tr>
+      <tr><td class="wrapcode">Gate: <code>equation not yet verified against Canvas's renderer</code></td>
+        <td>Run <code>equations.py verify &lt;mod&gt;</code>. It needs to reach your Canvas site, but no login.</td></tr>
+      <tr><td class="wrapcode">Gate: <code>equation does not render in Canvas</code></td>
+        <td>Canvas's renderer reported an error in the LaTeX. Fix it in the spec, rebuild and verify again.</td></tr>
+      <tr><td class="wrapcode">Gate: <code>equation not reviewed</code></td>
+        <td>Run the two equation checkers (prompt 2), fix what they find, then
+          <code>equations.py approve &lt;mod&gt; --by "&lt;who&gt;"</code>.</td></tr>
+      <tr><td><code>equations.py fixsheet</code> exits 1</td>
+        <td>Something still needs a person: a card marked Needs you, an equation Canvas can't draw or that couldn't be
+          verified, or a sentence edit that can't be used. Resolve it in <code>decisions.json</code> and run it again.</td></tr>
+      <tr><td class="wrapcode"><code>!!! equation(s) that Canvas could not render</code></td>
+        <td>The build refuses LaTeX that <code>verify</code> already found broken. Fix it in the spec and rebuild.</td></tr>
+      <tr><td class="wrapcode"><code>!!! equations: the live page gives N equation(s) and the export M</code></td>
+        <td>The live page and the export that reviewers see would get different equations. Give that image an explicit
+          <code>equations</code> entry, as the message says, and rebuild.</td></tr>
+      <tr><td class="wrapcode"><code>… is not valid JSON: … Correct it and run again; nothing was changed.</code>
+          (<code>fixsheet</code> or <code>check-pasted</code>, exit 2)</td>
+        <td>An edit broke <code>decisions.json</code>. The message names the line and column (or a key given twice, or an
+          entry of the wrong kind). Correct it and run again; the file was left exactly as it was.</td></tr>
+    </tbody>
+  </table></div>
+
+  </details>
+  <details class="more"><summary><code>decisions.json</code> (equations only)</summary>
+  <div class="table-wrap"><table class="keys">
+    <thead><tr><th>Key</th><th>What it holds</th></tr></thead>
+    <tbody>
+      <tr><td><code>"pictures"</code></td><td>One entry per picture, keyed by its locator, because the same picture is the
+        same equation on every page: <code>"latex"</code>, or <code>"text"</code> for a symbol, with optional
+        <code>"why"</code>, <code>"skip": true</code>, <code>"confirmed": true</code> and <code>"content"</code> (true when
+        what the equation says changes).</td></tr>
+      <tr><td><code>"sentences"</code></td><td>Sentence edits, each <code>{"page", "find", "replace", "near", "label"}</code>.
+        <code>page</code> is the title, or the page's slug when two pages share a title; <code>find</code> is plain words with
+        no markup, occurring exactly once in the page's HTML as written there; <code>near</code> names the picture whose card shows the edit.</td></tr>
+      <tr><td><code>"verdicts"</code></td><td>The outcome for each worksheet item, keyed by its item key:
+        <code>{"verdict": "OK|FIXED|FIX|DECIDE|NOTE", "note": "…"}</code>.</td></tr>
+      <tr><td><code>"host"</code></td><td>Only when <code>fixsheet</code> was given <code>--host</code>, for a Canvas other than
+        Swinburne's: that host, which reruns and <code>check-pasted</code> then use.</td></tr>
+    </tbody>
+  </table></div>
+
+  </details>
+  <h3>Documentation in the download</h3>
+  <ul class="clean">
+    <li><a href="https://github.com/gkacprzak/course-modernisation-toolkit/blob/v1.2/README.md">README.md</a>: the full method, equations, fixing equations by hand, image policy, anchor tips and known pitfalls.</li>
+    <li><a href="https://github.com/gkacprzak/course-modernisation-toolkit/blob/v1.2/house-style.md">house-style.md</a>: the editorial rules every page follows.</li>
+    <li><a href="https://github.com/gkacprzak/course-modernisation-toolkit/blob/v1.2/templates/README.md">templates/README.md</a>: every field of the three JSON files, with copy-and-edit examples.</li>
+    <li><a href="https://github.com/gkacprzak/course-modernisation-toolkit/tree/v1.2/prompts">prompts/</a>: the six prompts (setup, build, review, final validation, equations by hand, resume).</li>
+    <li><a href="https://github.com/gkacprzak/course-modernisation-toolkit/blob/v1.2/CHANGELOG.md">CHANGELOG.md</a>: what changed in each version.</li>
+  </ul>
+
+
+  <h3>Questions</h3>
+  <details class="faq"><summary>Does the toolkit change my Canvas course or my export?</summary>
+    <p>No. It only reads the export and the pasted live HTML, and only writes files in your project folder (or, in the quick-fix mode, the output folder you name). You
+      decide what gets pasted into Canvas, and Canvas keeps a page history if you need to roll back.</p></details>
+  <details class="faq"><summary>Can I use it without an AI assistant?</summary>
+    <p>The build engine is plain Python and runs on its own, given the three JSON files per page. But the research,
+      fact-checking and review steps are designed for an assistant that can run agents in parallel; doing them by hand is
+      possible but slow.</p></details>
+  <details class="faq"><summary>Which images can I use?</summary>
+    <p>Under Australia's educational statutory licence, a course behind a student login may use the best teaching image
+      whatever its licence, as long as it's credited. (Check Swinburne's copyright guidance.) Public-domain and Creative Commons images are hotlinked. Copyright images are self-hosted:
+      downloaded, uploaded to Canvas Files, and never hotlinked. Hero images must be public domain or Creative Commons,
+      because they're CSS backgrounds. Every image is logged in <code>new-images/credits.csv</code>.</p></details>
+  <details class="faq"><summary>Is it only for astronomy courses?</summary>
+    <p>No. It's for Swinburne courses in any subject. It was built on two astronomy units, but everything course-specific lives in the JSON files Claude writes. The engine does expect two things on a content page: an intro list ("&hellip;we will:" followed by a list)
+      for the objectives box to follow, and a closing Summary heading for the self-checks, or another heading you name
+      with <code>selfcheck_before</code>.</p></details>
+  <details class="faq"><summary>Does it need the internet?</summary>
+    <p>The research agents and the image search do. So does checking equations: <code>equations.py verify</code> asks your
+      Canvas site's equation renderer (Swinburne's Canvas) to draw each one, with no login needed. To work offline, <code>fixsheet --no-verify</code>
+      and the gate's <code>--allow-unverified-equations</code> skip that check, but never ship an equation that hasn't been
+      verified.</p></details>
+  <details class="faq"><summary>Canvas changed my equation's address. Is that a problem?</summary>
+    <p>No. Canvas saves an equation's address in full (<code>https://&lt;host&gt;/equation_images/…</code>), while the
+      toolkit writes the short form (<code>/equation_images/…</code>). Both are fine.</p></details>
+  <details class="faq" id="upgrade"><summary>Upgrading a project built with version 1.0 or 1.1</summary>
+    <p>Your project folder (<code>_live-html/</code>, <code>_work/</code> and the <code>Module-N-…/</code> folders) is not
+      changed by the upgrade. Only the toolkit is replaced. (If your project folders sit inside the toolkit folder, replace
+      <code>scripts/</code>, <code>prompts/</code>, <code>templates/</code>, <code>tests/</code>, <code>README.md</code>,
+      <code>house-style.md</code> and <code>CHANGELOG.md</code>, and leave the rest.)</p>
+    <ol class="clean">
+      <li><strong>Keep a copy</strong> of your old toolkit folder, for example as <code>toolkit-1.1-backup</code>.</li>
+      <li><strong>Copy your settings across</strong> from the old files into the 1.2 ones:
+        <ul class="clean">
+          <li><code>BASE</code>, <code>EXPORT_REL</code> and the whole <code>MODULES</code>
+            registry in <code>scripts/build_lib.py</code>;</li>
+          <li><code>EXPORT</code> in <code>scripts/extract_pages.py</code>;</li>
+          <li>any words you added to the spelling list: <code>_UK_BOTH</code> and <code>_UK_LOWER</code> in 1.1, or
+            <code>_UK_SPELLING</code> in 1.0 (in 1.2 they go in <code>_UK_BOTH</code>, or in <code>_UK_LOWER</code> for words
+            whose capitalised form is part of a name);</li>
+          <li>any change you made to the settings at the top of <code>scripts/gate.py</code>.</li>
+        </ul></li>
+      <li><strong>Check that <code>CANVAS_HOST</code></strong> in <code>build_lib.py</code> is
+        <code>swinburne.instructure.com</code>, Swinburne's Canvas (the default). Equations are drawn and checked there.
+        Optionally add a <code>light_touch</code> list to a module so that
+        <code>progress.py</code> doesn't count its overview pages as unfinished.</li>
+      <li><strong>Run the tests</strong> (they pass with your settings in place), then <strong>rebuild each page</strong>
+        with the commands above.</li>
+    </ol>
+    <p>What changes from 1.1:</p>
+    <ul class="clean">
+      <li><strong>Quotes that span an image are now refused</strong> (they used to delete the image silently). Keep the
+        image out of the quote, write it into the fix as <code>[[eq: …]]</code>, or set <code>"drop_images": true</code>.</li>
+      <li><strong>Pages with equations need</strong> <code>equations.py verify</code>, the two equation checkers and
+        <code>equations.py approve</code> before the gate passes.</li>
+      <li><strong>Pictures of equations kept in the course files now fail the gate by name.</strong> Convert them with
+        <code>equations</code> entries, which the sweep drafts.</li>
+      <li><strong>The full-page build can stop</strong> if the live page and the export would get different equations.
+        Give that image an explicit <code>equations</code> entry.</li>
+      <li><strong><code>"drop_links": true</code> alone no longer drops a linked image;</strong> set
+        <code>"drop_images": true</code> as well.</li>
+      <li><strong><code>extract_pages.py</code> names one fortnight.</strong> Names match whole words, and one that matches
+        nothing, or several modules or headings, is refused with the candidates listed. In a course whose fortnights are
+        headings inside one Canvas module, a 1.1 <code>_work/&lt;slug&gt;/</code> holds every fortnight's pages: delete its
+        <code>*.html</code> and <code>*.txt</code> (not <code>build_*.json</code>, <code>refs/</code> or
+        <code>images/</code>) and extract again by heading. The script refuses until they are gone.</li>
+    </ul>
+    <p>Also, if you are coming from 1.0:</p>
+    <ul class="clean">
+      <li><strong>Some anchors need re-pointing.</strong> A reference or figure anchor written to match 1.0's output
+        ("Earth, Moon", "around, 145", a respelled cited title) no longer matches. The build or
+        <code>attach_refs.py</code> names each one; update it to the new text.</li>
+      <li><strong>Some edits are refused</strong>, each with a message saying what to do: a fix that would drop a glossary
+        link (the message prints the link HTML to add) or a superscript/subscript, and a quote that contains a footnote
+        marker or a linked image, crosses a paragraph or list boundary, or cuts bold/italic in half.</li>
+      <li><strong>The full-page build can stop</strong> if the live page and the export would place the hero
+        differently, or if a page's live-HTML file is empty.</li>
+      <li><strong>Rebuilt pages differ slightly</strong> from what you pasted under 1.0: corrected dashes and spelling,
+        links kept, the hero's heading id kept. Re-paste them if you want the corrections live.</li>
+    </ul>
+  </details>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Course Modernisation Toolkit, version 1.2 (1 December 2026), by Glenn Kacprzak. Built and tested on Swinburne Astronomy
+    Online Canvas courses.
+    &middot; <a href="https://github.com/gkacprzak/course-modernisation-toolkit">GitHub</a>
+    &middot; <a href="https://github.com/gkacprzak/course-modernisation-toolkit/blob/v1.2/CHANGELOG.md">Changelog</a>
+  </div>
+</footer>
+
+<!-- The prompt texts below are copied verbatim from prompts/*.md in version 1.2 (the part after each file's "---"). -->
+<script type="application/json" id="prompt-data">{"p0": "You are helping me modernise a Canvas course to a current-[YEAR] text using the Course Modernisation\nToolkit in this directory. Read `README.md` and `house-style.md` here first — they define the method\nand the hard rules. Follow the \"MIDDLE-GROUND\" contract: keep all original content and section order,\ncorrect dated facts invisibly, add a hero + \"What you'll be able to do\" box + three core-concept\nself-checks per content page, British/Australian spelling, no em/en dashes, every new fact\nfetched-and-quoted and referenced (primary paper in ApJ format + a Crossref-verified DOI where one\nexists), best teaching image regardless of licence (PD/CC hotlink, copyright self-host, never hotlink\ncopyright), preserve any glossary links.\n\nThe course is: **[COURSE NAME / CODE]**.\n- Offline export (READ-ONLY, never edit): `[ABSOLUTE PATH]/viewer/course-data.js` (a\n  `window.COURSE_DATA = {…}` JSON blob; images in the sibling `viewer/files/`).\n- Live Canvas course id: **[ID]** (the number after `/courses/` in the browser). If you are not sure,\n  ask me — do not trust the ids inside the export.\n- Project folder to build in: `[ABSOLUTE PATH TO A NEW EMPTY FOLDER]`.\n\nPlease SET UP the project and then PAUSE. Specifically:\n\n1. **Inspect the export.** Parse `course-data.js` and list every module, every content page (title +\n   character count + image count), and where any course-specific / co-coded content shows up. Flag\n   obvious link rot and dated facts you notice in passing. Use this parse:\n   ```python\n   import json, re\n   raw = open(\"[ABSOLUTE PATH]/viewer/course-data.js\", encoding=\"utf-8\").read()\n   d = json.loads(raw[len(\"window.COURSE_DATA = \"):].rstrip().rstrip(\";\"))\n   for m in d[\"modules\"]:\n       pages = [it for it in m.get(\"items\", []) if it.get(\"type\") == \"WikiPage\"]\n       print(f'{m[\"name\"]}: {len(pages)} pages')\n       for it in m.get(\"items\", []):\n           if it.get(\"type\") == \"ContextModuleSubHeader\":       # a heading, with its Canvas indent\n               print(f'  # {it.get(\"title\")}  [indent {it.get(\"indent\") or 0}]')\n           elif it.get(\"type\") == \"WikiPage\":\n               c = it.get(\"content\") or \"\"\n               print(f'  - {it[\"title\"]}  [{len(c)} ch, {len(re.findall(chr(60)+\"img\", c))} img]')\n   ```\n\n2. **Propose a module mapping** — how the pages group into deliverable folders (usually one per\n   fortnight or section). A fortnight is a Canvas module, or a heading (`#` above) inside one Canvas\n   module; give each its exact Canvas name, which `scripts/extract_pages.py` takes later. A heading's\n   pages run to the next heading at the same indent or less, so if a fortnight holds a sub-heading at its\n   own indent, tell me: that fortnight's pages are extracted by hand. Show it to me and adjust on my\n   feedback.\n\n3. **Wire the toolkit:** in `scripts/build_lib.py` set:\n   - `BASE`, my project folder;\n   - `EXPORT_REL`;\n   - `CANVAS_HOST`, the Canvas host in my browser's address bar, e.g. `swinburne.instructure.com`.\n     Equations are drawn and checked there, and the export's images are turned into live links with it.\n\n   Also set `EXPORT` in `scripts/extract_pages.py`, and fill the `MODULES` registry with the agreed\n   mapping (one row per group). Then run `python3 scripts/init_structure.py` to create every folder,\n   and `python3 -m unittest discover -s tests` to check the copy works (the tests ignore these\n   settings).\n\n4. **Create the drop-zone + the resume journal:** for every content page make an empty placeholder at\n   `_live-html/\u003cslug>/\u003cpage-slug>.html`, and a per-module `_PASTE-HERE.md` mapping filename ↔ Canvas\n   page (use the toolkit's templates). Name each file exactly as `scripts/extract_pages.py` names that\n   page (its `slugify` of the Canvas page title, e.g. \"Weeks 5&6 - Overview\" → `weeks-5-6-overview.html`),\n   so the paste file, the extracted page and the page's spec/build/refs all share one name. Explain\n   that I will paste each page's LIVE Canvas HTML into these files, and why the full-page must be built\n   from live HTML (the export's image ids are not always live — show me the\n   `grep -oE 'api/v1/courses/[0-9]+'` detection check). Also copy\n   `templates/RESUME.template.md` to `RESUME.md` at the project root and fill its header (course, live\n   id, dash policy) — it is the running journal that, with `python3 scripts/progress.py`, lets any\n   later session resume exactly where we stopped (see `prompts/resume.md`).\n\n5. **Give me a short ACTION PLAN:** the module/page build order, the biggest risks (scale, image\n   licensing, link rot, any co-coding), roughly how you'll batch the work, and what you need from me\n   (live HTML per page, the confirmed course id, any scope calls). Then STOP and wait for my sign-off.\n   Do NOT start revising pages yet.\n", "p1": "Let's build **[MODULE NAME, e.g. \"Weeks 5 & 6 — Geology\"]** (`\u003cmod>` = **[N]**, slug = **[module-N]**).\nI have pasted the live Canvas HTML for its content pages into `_live-html/\u003cslug>/`. Follow the toolkit\nREADME's per-module recipe and the house style. Work through it, but PAUSE for my sign-off at the end\nbefore the next module.\n\n**Checkpoint rhythm (so an interrupted run resumes cleanly):** a module is several pages of agent work,\nwhich can outlast a single session/usage limit — so treat **one page as the unit of work**. After you\nfinish each page (built + gate-clean + verified), do three things: (1) run `python3 scripts/progress.py`\n[`--allow-digit-endash` if this unit keeps digit ranges] [`--allow-unreviewed-equations` until step 7\napproves the module's equations] and append a one-line entry to `RESUME.md`;\n(2) show me a short status — \"page X done, gate clean; N of M pages left; next is Y\"; and (3) **ask\nwhether to proceed to the next page or pause here.** If you sense you are approaching a limit, finish\nthe current page to a clean boundary, update `RESUME.md`, and stop — a fresh session resumes with\n`prompts/resume.md`. Never stop mid-page with half-applied edits.\n\n**Pages with equations:** the equation checkers review the whole module in step 7, so until then the gate\nfails each equation as \"not reviewed\". For the per-page checkpoint, run the gate and `progress.py` with\n`--allow-unreviewed-equations`: every other check must still pass. After step 7, the gate must pass\nwithout it.\n\n1. **Course-id safety check.** For each pasted page,\n   `grep -oE 'api/v1/courses/[0-9]+' \u003cfile> | sort -u` — confirm every id is our live course id (if any\n   other id appears, flag it; that page must be built from live HTML anyway).\n\n2. **Extract + digest.** Pull each page from the export into `_work/\u003cslug>/` as `\u003cpage>.html` and a\n   readable `\u003cpage>.txt`: `python3 scripts/extract_pages.py \"\u003cthis fortnight's Canvas module or heading>\"\n   _work/\u003cslug>`. Only this fortnight's pages may be in `_work/\u003cslug>/` (the equation sweep reads every\n   page there). Read every `.txt` and list the dated facts / claims to modernise per page.\n\n3. **Research + imagery agents, per page (run in the background, ~2 agents/page):**\n   - **Research agent** — give it the page's specific dated facts. For EACH: the current value/status;\n     a PRIMARY peer-reviewed reference formatted `Author, A., et al. YEAR, Journal, vol, page`; the DOI\n     as a bare string, **verified by fetching `https://api.crossref.org/works/\u003cdoi>` and confirming the\n     returned title/authors match** (report the confirmed title); and a short quotable supporting fact.\n     If no DOI, say \"NO VERIFIED DOI\" — never invent one. Tell it to flag anything I proposed that is\n     wrong, oversimplified or contested, and how to soften it.\n   - **Imagery agent** — a hero + a few key figures. For EACH: a direct hotlinkable URL (prefer\n     Wikimedia Commons originals on `upload.wikimedia.org`), the Commons file page, the licence (PD /\n     CC BY / CC BY-SA only), the credit, a one-line caption + short alt text, and pixel dimensions.\n     Tell it to actually fetch each URL and confirm it returns a live image; no dead links.\n\n4. **Crossref-verify every DOI yourself** in one batch before using any of them (fetch\n   `api.crossref.org/works/\u003cdoi>`, confirm the title matches the cited paper). This is the credibility\n   gate — do not skip it.\n\n5. **Author the three JSON files per page** (schemas in `templates/`): the spec\n   (`_work/specs/\u003cslug>/\u003ckey>.json`), the build config (`_work/\u003cslug>/build_\u003ckey>.json`), and the refs\n   (`_work/\u003cslug>/refs/\u003ckey>.json`). Follow the anchor rules in the README (\"Anchor gotchas\"): author\n   anchors from the real HTML with tags stripped; use `raw` for subscript/list edits; anchor additions\n   and refs to `\u003cp>` body text unique to the page; keep ref anchors in the post-`uk_spelling` spelling.\n   **Equations:** run `python3 scripts/equations.py sweep \u003cmod>`, review the `equations` list it prints for\n   each page, and paste it into the spec:\n   - confirm any entry with a `_check` note; for an alt the old CMS cut off, open the named picture and\n     write the LaTeX from it;\n   - fix the LaTeX wherever a `check:` line under an item is right;\n   - single-symbol pictures come as `\"text\"` entries, typed as text.\n\n   Write new equations as `[[eq: LaTeX]]` (backslashes doubled in JSON). After the full-page build, run\n   `python3 scripts/equations.py verify \u003cmod>`, then `python3 scripts/equations.py review \u003cmod>` for the\n   equation checkers' worksheet (step 7). The gate refuses unverified, failing or unreviewed equations.\n\n6. **Build each page** and fix any reported anchor miss, then reconcile refs:\n   ```\n   python3 scripts/build_page.py \u003cmod> \u003ckey>            # mockup\n   python3 scripts/build_page.py \u003cmod> \u003ckey> fullpage   # paste-ready\n   python3 scripts/attach_refs.py \u003cmod> \u003ckey>           # markers must reconcile N/N; exits non-zero on a miss\n   python3 scripts/build_redline.py \u003cmod> \u003ckey>         # review-only redline\n   python3 scripts/equations.py verify \u003cmod>             # only if the module has equations\n   python3 scripts/gate.py \u003cmod> [--allow-digit-endash] [--allow-unreviewed-equations]   # fail-loud QA (run last)\n   ```\n   `build_page` fails loud on any unplaced anchor and `attach_refs` fails loud on any unplaced marker —\n   fix the spec/refs and rebuild, never hand-edit the built HTML. Then **`gate.py \u003cmod>` is the QA**: it\n   checks 0 em/en dashes, course-ids, tag balance, duplicate ids, the footnote marker↔References\n   bijection, alt-text quality, mixed-content srcs, relics, and lists any `REPLACE_AFTER_UPLOAD` left to\n   upload. Fix every FAIL at the JSON layer and re-run until it passes. Until step 7, add\n   `--allow-unreviewed-equations` on a module with equations: it lets through only \"equation not\n   reviewed\", which step 7 clears. (If markers reconcile but you want them in first-appearance order,\n   reorder the refs JSON by anchor position and re-attach.)\n\n7. **Run the multi-agent verification pass** (prompt 2) over the built pages, re-verify every finding\n   yourself, apply fixes to the JSON, rebuild, and re-verify. If the module has equations, this includes\n   the **two equation checkers**. Once their findings are fixed and `equations.py verify` passes, record\n   the sign-off with `python3 scripts/equations.py approve \u003cmod> --by \"\u003ccheckers>\"`. Then run\n   `python3 scripts/gate.py \u003cmod>` and `python3 scripts/progress.py \u003cmod>` [`--allow-digit-endash` on\n   both if this unit keeps digit ranges] **without** `--allow-unreviewed-equations`: every page must be\n   gate-clean and DONE before step 8.\n\n8. **Document + present.** Write/refresh `Module-N/new-images/credits.csv` and `Module-N/CHANGES.md`,\n   update the README tracker, and show me the redline + full-page links with a short summary of the\n   headline modernisations and anything you had to soften or drop. Then PAUSE for my sign-off.\n", "p4": "Fix the equations of [COURSE CODE AND NAME] from its export at `[PATH]/viewer/course-data.js`. Write\neverything to `[OUTPUT FOLDER]`. Never change the export.\n\n1. **Draft.** Run\n   `python3 scripts/equations.py fixsheet [PATH]/viewer/course-data.js --out [OUTPUT FOLDER]`.\n   It writes the following, and exits 1 while anything needs a person:\n   - `index.html`, the sheet;\n   - `pages/\u003cpage>/today|after|changes.html`;\n   - `worksheet.md`, for the equation checkers;\n   - `decisions.json`, every decision drafted from the old alt text.\n2. **Resolve every \"Needs you\" card,** by editing `decisions.json` and never the HTML:\n   - **The alt text was cut off:** the old CMS cut it at a quote mark. The `_check` names the picture\n     file: open it, write the LaTeX it shows, and add `\"confirmed\": true`.\n   - **A suggested repair** (the old CMS turned `+...+` or `^...^` into tags): check it against the words\n     around it and the same equation elsewhere in the course, then add `\"confirmed\": true`.\n   - **A picture that is not really an equation:** `\"skip\": true` with a `\"why\"`.\n\n   Rerun step 1 until it reports nothing that needs you. If it says `decisions.json` cannot be used,\n   correct the line or entry it names; nothing in the file was changed.\n3. **Read the automatic checks** on each card: a superscript on the wrong symbol, a number running into\n   its unit, a reaction that does not balance.\n   - Fix the LaTeX in `decisions.json` where they are right. Rendering fixes need no owner decision.\n   - A picture that still displays stays optional after a rendering-only fix.\n   - An entry whose content really changes becomes \"Fix: the equation changes\". This is detected\n     automatically; `\"content\": true` or `false` overrides it.\n4. **Run the two equation checkers.** Give `[OUTPUT FOLDER]/worksheet.md` to two separate agents with the\n   \"Equation checkers\" instructions from prompt 2. That worksheet replaces the `equations.py review` step\n   there, which needs a project. Each agent writes a report, and neither sees the other's.\n5. **Reconcile.**\n   - Re-check every disagreement and every MUST-FIX yourself, against the picture files, the export pages\n     and the physics.\n   - Apply agreed **rendering** fixes in `decisions.json` (with a `\"why\"`).\n   - Record each item's outcome in `decisions.json` under `\"verdicts\"`, keyed by the item's key from the\n     worksheet: `{\"verdict\": \"OK|FIXED|FIX|DECIDE|NOTE\", \"note\": \"...\"}`.\n   - Write the notes to the course owner (\"your decision\"), since they read the sheet.\n   - Write a short summary (agreement, fixes, open questions) next to the sheet.\n6. **Ask the owner about content.** Anything that changes what is taught (a missing particle, a wrong\n   value, a wrong sentence next to an equation) is the owner's call: mark it DECIDE and ask. Once decided:\n   - a changed equation goes in its `\"latex\"` with a `\"why\"`, plus `\"content\": true`, so a picture that still\n     displays is marked to be replaced (the automatic test can miss a small change);\n   - a sentence on a page with no pictures of equations gets a card of its own;\n   - a sentence goes in `\"sentences\"`, as `{\"page\", \"find\", \"replace\", \"near\", \"label\"}`. The `find` must\n     occur exactly once in the page's HTML, with no markup inside it.\n7. **Rerun step 1, without `--no-verify`.** It must exit 0: nothing needs you, every equation is verified\n   and renders, and every sentence edit is usable. Its summary line must also show 0 cards without a\n   verdict and 0 still FIX or DECIDE. Then hand the sheet to the owner. They fix each card in Canvas,\n   either with method A (the equation editor) or method B (the HTML editor), and tick it off.\n8. **After pasting (optional, recommended).** The owner copies a fixed page's HTML out of Canvas (Edit,\n   then `\u003c/>`, then select all) into `[OUTPUT FOLDER]/pasted/\u003cpage>.html`; each page on the sheet names its\n   file. Then run `python3 scripts/equations.py check-pasted [OUTPUT FOLDER]`. It reports any old picture\n   still there (an optional one may stay), any equation missing or inconsistent, any typed symbol missing\n   from its sentence, and any sentence edit not made. The sheet shows the result on each page.\n", "resume": "You are resuming a Canvas course-modernisation run using the Course Modernisation Toolkit in this\ndirectory. Do NOT start fresh or redo finished work. First, work out exactly where we are:\n\n1. **Read the status from disk:** run `python3 scripts/progress.py` (add `--allow-digit-endash` if this\n   unit keeps digit-range en-dashes). It prints, per module, which pages are AUTHORED / BUILT /\n   gate-clean, and names the NEXT unfinished page. If a module's equations are not yet approved\n   (`equations.py approve`, prompt 1 step 7), its pages fail the gate as \"equation not reviewed\": run\n   `progress.py \u003cmod> --allow-unreviewed-equations` to see whether anything else is unfinished.\n2. **Read `RESUME.md`** at the project root (the running journal of what was done and any open notes /\n   pending sign-offs / decisions the human still owes). If it is missing, rely on `progress.py`.\n3. **Report back to me** in a few lines: how many pages are built and gate-clean, the next unfinished\n   page, and anything flagged as awaiting my input. Then **ask whether to continue from there** — do not\n   silently resume revising pages.\n\nOnce I confirm, continue the per-module recipe (README + `prompts/1-build-a-module.md`) from the next\nunfinished page, keeping the same checkpoint rhythm: after each page, update `RESUME.md`, show me the\nstatus, and ask before moving on. If you sense you are approaching a limit, finish the current page,\nupdate `RESUME.md`, and stop at a clean boundary rather than mid-page.\n"}</script>
+<script>
+(function () {
+  "use strict";
+  var store = {
+    get: function (k) { try { return localStorage.getItem("cmt11:" + k) || ""; } catch (e) { return ""; } },
+    set: function (k, v) { try { localStorage.setItem("cmt11:" + k, v); } catch (e) {} }
+  };
+
+  // theme toggle
+  var root = document.documentElement, saved = store.get("theme");
+  if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+  document.getElementById("theme").addEventListener("click", function () {
+    var cur = root.getAttribute("data-theme") ||
+      (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    var next = cur === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next); store.set("theme", next);
+  });
+
+  // copy buttons on every code block
+  function copyText(text, btn) {
+    var label = btn.textContent;
+    function ok() { btn.textContent = "Copied"; btn.classList.add("done");
+      setTimeout(function () { btn.textContent = label; btn.classList.remove("done"); }, 1600); }
+    function fallback() {
+      var ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); ok(); } catch (e) { btn.textContent = "Select and copy"; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, fallback);
+    else fallback();
+  }
+  document.querySelectorAll(".code:not(.tree):not(.nocopy):not(.in-prompt)").forEach(function (box) {
+    var pre = box.querySelector("pre"), btn = document.createElement("button");
+    btn.type = "button"; btn.className = "copy"; btn.textContent = "Copy";
+    btn.setAttribute("aria-label", "Copy to clipboard");
+    btn.addEventListener("click", function () { copyText(pre.textContent, btn); });
+    box.appendChild(btn);
+  });
+
+  document.querySelectorAll(".btn-copy").forEach(function (btn) {
+    btn.addEventListener("click", function () { copyText(document.getElementById(btn.dataset.target).textContent, btn); });
+  });
+
+  // prompt generators
+  var P = JSON.parse(document.getElementById("prompt-data").textContent);
+  function val(id) { return document.getElementById(id).value.trim(); }
+  function fill(text, pairs) {
+    pairs.forEach(function (p) { if (p[1]) text = text.split(p[0]).join(p[1]); });
+    return text;
+  }
+  function blanks(text) { var m = text.match(/\[(YEAR|COURSE NAME \/ CODE|COURSE CODE AND NAME|ABSOLUTE PATH[^\]]*|PATH|OUTPUT FOLDER|ID|MODULE NAME[^\]]*|N|module-N)\]/g); return m ? m.filter(function (x, i) { return m.indexOf(x) === i; }).length : 0; }
+  function exportDir(p) { return p.replace(/\/+$/, "").replace(/\/viewer(\/course-data\.js)?$/, "").replace(/\/+$/, ""); }
+
+  function render0() {
+    var exp = val("p0-export");
+    var t = fill(P.p0, [
+      ["[YEAR]", val("p0-year")],
+      ["[COURSE NAME / CODE]", val("p0-course")],
+      ["[ABSOLUTE PATH TO A NEW EMPTY FOLDER]", val("p0-project").replace(/\/+$/, "")],
+      ["[ABSOLUTE PATH]/viewer/course-data.js", exp ? exportDir(exp) + "/viewer/course-data.js" : ""],
+      ["[ID]", val("p0-id")]
+    ]);
+    document.getElementById("out0").textContent = t;
+    status("status0", blanks(t));
+  }
+  function render1() {
+    var n = val("p1-n"), slug = val("p1-slug") || (n ? "module-" + n : "");
+    var t = fill(P.p1, [
+      ['[MODULE NAME, e.g. "Weeks 5 & 6 — Geology"]', val("p1-name")],
+      ["[N]", n],
+      ["[module-N]", slug]
+    ]);
+    document.getElementById("out1").textContent = t;
+    status("status1", blanks(t));
+  }
+  function render4() {
+    var exp = val("p4-export");
+    var t = fill(P.p4, [
+      ["[COURSE CODE AND NAME]", val("p4-course")],
+      ["[PATH]", exp ? exportDir(exp) : ""],
+      ["[OUTPUT FOLDER]", val("p4-out").replace(/\/+$/, "")]
+    ]);
+    document.getElementById("out4").textContent = t;
+    status("status4", blanks(t));
+  }
+  function status(id, n) {
+    var el = document.getElementById(id);
+    el.className = "status" + (n ? "" : " ok");
+    el.textContent = n ? n + " blank" + (n === 1 ? "" : "s") + " in [square brackets] still to fill. (Other [bracketed] notes in the prompt are for Claude; leave them.)"
+                       : "All blanks filled. Click Copy prompt and paste it into Claude Code.";
+  }
+  [["form0", render0], ["form1", render1], ["form4", render4]].forEach(function (f) {
+    document.querySelectorAll("#" + f[0] + " input").forEach(function (inp) {
+      inp.value = store.get(inp.dataset.key);
+      inp.addEventListener("input", function () { store.set(inp.dataset.key, inp.value); f[1](); });
+    });
+    f[1]();
+  });
+  document.getElementById("outR").textContent = P.resume;
+})();
+</script>
+</body>
+</html>

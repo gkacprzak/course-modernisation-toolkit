@@ -1,0 +1,27 @@
+{
+  "refs": [
+    {
+      "fact_id": "short-slug-for-this-fact",
+      "anchor": "a short exact phrase in the FINAL page text where the [n] marker attaches",
+      "url": "https://doi.org/10.1038/nature21360",
+      "citation": "Gillon, M., et al. 2017, Nature, 542, 456",
+      "is_paper": true,
+      "doi": "10.1038/nature21360"
+    },
+    {
+      "fact_id": "another-fact",
+      "anchor": "another unique phrase (not one that also appears in a figure caption)",
+      "url": "https://doi.org/10.1126/science.1249403",
+      "citation": "Quintana, E. V., et al. 2014, Science, 344, 277",
+      "is_paper": true,
+      "doi": "10.1126/science.1249403"
+    },
+    {
+      "fact_id": "mission-fact-no-paper",
+      "anchor": "phrase for a claim that rests on a mission page, not a paper",
+      "url": "https://science.nasa.gov/mission/example/",
+      "citation": "NASA 2026, Example Mission Overview",
+      "is_paper": false
+    }
+  ]
+}
